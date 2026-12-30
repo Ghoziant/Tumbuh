@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tumbuh — Ruang Pengembangan Diri</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF8F5',
+              100: '#F4F0E8',
+              200: '#EAE5DC',
+            },
+            sage: {
+              50: '#EEF5F2',
+              100: '#D5E7E0',
+              500: '#3B6E5C',
+              600: '#2F594A',
+              700: '#244539',
+            },
+            terra: {
+              50: '#FDF3EF',
+              100: '#F9E1D8',
+              500: '#D97757',
+              600: '#C26142',
+            },
+            darkbg: '#141917',
+            darkcard: '#1D2421',
+            darkborder: '#2C3632',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Transisi halus dan scrollbar minimalis */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 130, 125, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(120, 130, 125, 0.5);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-[#1E2421] dark:bg-darkbg dark:text-[#F3F1ED] font-sans antialiased selection:bg-sage-100 selection:text-sage-700 dark:selection:bg-sage-700 dark:selection:text-white">
+
+  <!-- Container Utama -->
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- Sidebar Navigasi (Desktop) -->
+    <aside class="hidden md:flex md:flex-col w-64 shrink-0 bg-white dark:bg-darkcard border-r border-cream-200 dark:border-darkborder sticky top-0 h-screen p-6 justify-between z-20">
+      <div>
+        <!-- Logo -->
+        <div class="flex items-center gap-3 mb-10">
+          <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 6.5 16 4 20 4c0 4.5-2.5 8-8 7zm0 0C12 7.5 8.5 5 4 5c0 4 2.5 7.5 8 6z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-serif text-xl font-semibold tracking-tight leading-none">Tumbuh</h1>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1">Bertumbuh tiap hari</p>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi Lengkap -->
+        <nav class="space-y-1.5" id="desktop-nav">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Beranda
+          </button>
+          <button onclick="switchTab('goals')" data-tab="goals" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Target & Kebiasaan
+          </button>
+          <button onclick="switchTab('learning')" data-tab="learning" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            Micro-Learning
+          </button>
+          <button onclick="switchTab('journal')" data-tab="journal" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            Jurnal & Refleksi
+          </button>
+          <button onclick="switchTab('ai-overview')" data-tab="ai-overview" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+            AI Overview (Sync)
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bagian Bawah Sidebar: XP, Cloud Sync & Toggle Tema -->
+      <div class="space-y-3">
+        <div class="p-4 rounded-2xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder">
+          <div class="flex items-center justify-between text-xs font-medium text-[#5C6661] dark:text-[#A3AEA9] mb-1.5">
+            <span id="sidebar-level-label">Level 1</span>
+            <span id="sidebar-xp" class="text-sage-600 dark:text-sage-100 font-semibold">150 XP</span>
+          </div>
+          <div class="w-full h-2 bg-cream-200 dark:bg-darkborder rounded-full overflow-hidden">
+            <div id="sidebar-xp-bar" class="h-full bg-sage-500 rounded-full transition-all duration-500" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <!-- Indikator Status Cloud Sync (Desktop) -->
+        <button onclick="openSyncModal()" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-cream-200 dark:border-darkborder text-sm font-medium hover:bg-cream-100 dark:hover:bg-darkbg transition-colors">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <span id="sync-dot-desktop" class="w-2.5 h-2.5 rounded-full bg-gray-400 shrink-0"></span>
+            <span id="sync-label-desktop" class="truncate text-xs font-semibold">Lokal</span>
+          </span>
+          <span class="text-[11px] text-sage-600 dark:text-sage-100 font-semibold shrink-0 ml-2">Sync</span>
+        </button>
+
+        <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-4 py-2.5 rounded-xl border border-cream-200 dark:border-darkborder text-sm font-medium hover:bg-cream-100 dark:hover:bg-darkbg transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span id="theme-icon-desktop">🌙</span>
+            <span id="theme-label-desktop">Mode Gelap</span>
+          </span>
+          <span class="text-xs text-[#5C6661] dark:text-[#A3AEA9]">Ubah</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Header Mobile -->
+    <header class="md:hidden sticky top-0 z-30 bg-white/90 dark:bg-darkcard/90 backdrop-blur-md border-b border-cream-200 dark:border-darkborder px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-sage-500 text-white flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V11m0 0C12 6.5 16 4 20 4c0 4.5-2.5 8-8 7zm0 0C12 7.5 8.5 5 4 5c0 4 2.5 7.5 8 6z"/>
+          </svg>
+        </div>
+        <span class="font-serif text-lg font-semibold">Tumbuh</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openSyncModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-cream-200 dark:border-darkborder text-[11px] font-semibold bg-cream-50 dark:bg-darkbg">
+          <span id="sync-dot-mobile" class="w-2 h-2 rounded-full bg-gray-400"></span>
+          <span id="sync-label-mobile">Lokal</span>
+        </button>
+        <span id="mobile-xp" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-50 text-sage-600 dark:bg-sage-700/40 dark:text-sage-100">150 XP</span>
+        <button onclick="toggleTheme()" class="p-2 rounded-xl border border-cream-200 dark:border-darkborder text-sm" aria-label="Ubah Tema">
+          <span id="theme-icon-mobile">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-6 md:py-10 pb-24 md:pb-12">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: BERANDA (DASHBOARD RINGKASAN)                      -->
+      <!-- ========================================================= -->
+      <section id="view-dashboard" class="tab-view fade-in space-y-8">
+        <!-- Header Sapaan & Kutipan -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div>
+            <p id="greeting-date" class="text-xs uppercase tracking-wider font-semibold text-sage-600 dark:text-sage-100 mb-1"></p>
+            <h2 id="greeting-text" class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">Selamat datang kembali</h2>
+          </div>
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-4 max-w-md shadow-sm">
+            <p id="daily-quote" class="font-serif italic text-sm text-[#3A433E] dark:text-[#D1DBD6] leading-relaxed">"Perubahan kecil yang dilakukan secara konsisten akan menciptakan hasil yang luar biasa."</p>
+            <p id="daily-quote-author" class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1.5 font-medium">— James Clear</p>
+          </div>
+        </div>
+
+        <!-- 4 Kartu Metrik -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-[#5C6661] dark:text-[#A3AEA9]">Progres Target</span>
+              <span class="w-8 h-8 rounded-lg bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100 flex items-center justify-center text-sm">🎯</span>
+            </div>
+            <p id="metric-goals" class="font-serif text-2xl sm:text-3xl font-semibold">0%</p>
+            <p id="metric-goals-sub" class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1">0 target aktif</p>
+          </div>
+
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-[#5C6661] dark:text-[#A3AEA9]">Streak Kebiasaan</span>
+              <span class="w-8 h-8 rounded-lg bg-terra-50 dark:bg-terra-500/20 text-terra-500 flex items-center justify-center text-sm">🔥</span>
+            </div>
+            <p id="metric-streak" class="font-serif text-2xl sm:text-3xl font-semibold">0 Hari</p>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1">Rekor mingguan aktif</p>
+          </div>
+
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-[#5C6661] dark:text-[#A3AEA9]">Micro-Learning</span>
+              <span class="w-8 h-8 rounded-lg bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100 flex items-center justify-center text-sm">📚</span>
+            </div>
+            <p id="metric-learning" class="font-serif text-2xl sm:text-3xl font-semibold">0/5</p>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1">Modul selesai</p>
+          </div>
+
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-medium text-[#5C6661] dark:text-[#A3AEA9]">Entri Jurnal</span>
+              <span class="w-8 h-8 rounded-lg bg-terra-50 dark:bg-terra-500/20 text-terra-500 flex items-center justify-center text-sm">✍️</span>
+            </div>
+            <p id="metric-journals" class="font-serif text-2xl sm:text-3xl font-semibold">0</p>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1">Refleksi tersimpan</p>
+          </div>
+        </div>
+
+        <!-- Grid Konten Dashboard: Kebiasaan Hari Ini & Aksi Cepat -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-6">
+            <!-- Kartu Ringkasan AI Overview Terbaru -->
+            <div id="dashboard-ai-overview-card" class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm">
+              <!-- Diisi via JS -->
+            </div>
+
+            <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <h3 class="font-serif text-xl font-semibold">Kebiasaan Hari Ini</h3>
+                  <p id="today-habit-summary" class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-0.5">Centang kebiasaan yang sudah kamu lakukan hari ini.</p>
+                </div>
+                <button onclick="switchTab('goals')" class="text-xs font-semibold text-sage-600 dark:text-sage-100 hover:underline">Lihat Semua →</button>
+              </div>
+              <div id="dashboard-habits-list" class="space-y-3">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Aksi Cepat: Refleksi & Rekomendasi Belajar -->
+          <div class="space-y-6">
+            <div class="bg-sage-500 text-white rounded-2xl p-6 shadow-sm relative overflow-hidden">
+              <div class="relative z-10">
+                <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-3">Refleksi Harian</span>
+                <h3 class="font-serif text-xl font-semibold mb-2">Bagaimana perasaanmu hari ini?</h3>
+                <p class="text-sm text-white/85 mb-5 leading-relaxed">Luangkan 2 menit untuk mencatat suasana hati dan dapatkan wawasan cerdas untuk harimu.</p>
+                <button onclick="switchTab('journal')" class="w-full py-2.5 px-4 bg-white text-sage-700 font-semibold text-sm rounded-xl hover:bg-cream-50 transition-colors shadow-sm">
+                  Mulai Menulis Jurnal
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terra-500">Rekomendasi Belajar</span>
+                <span class="text-xs text-[#5C6661] dark:text-[#A3AEA9]">3–5 mnt</span>
+              </div>
+              <div id="dashboard-recommended-module">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: GOAL & HABIT BREAKDOWN                             -->
+      <!-- ========================================================= -->
+      <section id="view-goals" class="tab-view hidden fade-in space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold">Target & Kebiasaan</h2>
+            <p class="text-sm text-[#5C6661] dark:text-[#A3AEA9] mt-1">Pecah target besar menjadi tahapan terukur dan kebiasaan mikro harian.</p>
+          </div>
+          <button onclick="openGoalModal()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-sage-500 hover:bg-sage-600 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Buat Target Baru
+          </button>
+        </div>
+
+        <div>
+          <h3 class="font-serif text-xl font-semibold mb-4">Target Besar Aktif</h3>
+          <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="font-serif text-xl font-semibold">Habit Tracker Mingguan</h3>
+              <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-0.5">Klik hari (Sen–Min) untuk menandai kebiasaan yang selesai.</p>
+            </div>
+            <form onsubmit="addQuickHabit(event)" class="flex gap-2 w-full sm:w-auto">
+              <input id="quick-habit-input" type="text" required placeholder="Tambah kebiasaan baru..." class="flex-1 sm:w-56 px-3.5 py-2 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+              <button type="submit" class="px-4 py-2 bg-terra-500 hover:bg-terra-600 text-white text-sm font-semibold rounded-xl transition-colors shrink-0">Tambah</button>
+            </form>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-cream-200 dark:border-darkborder text-xs font-semibold text-[#5C6661] dark:text-[#A3AEA9]">
+                  <th class="pb-3 pr-4">Kebiasaan Mikro</th>
+                  <th class="pb-3 text-center w-10">Sen</th>
+                  <th class="pb-3 text-center w-10">Sel</th>
+                  <th class="pb-3 text-center w-10">Rab</th>
+                  <th class="pb-3 text-center w-10">Kam</th>
+                  <th class="pb-3 text-center w-10">Jum</th>
+                  <th class="pb-3 text-center w-10">Sab</th>
+                  <th class="pb-3 text-center w-10">Min</th>
+                  <th class="pb-3 text-center w-24">Konsistensi</th>
+                  <th class="pb-3 text-right w-10"></th>
+                </tr>
+              </thead>
+              <tbody id="habit-tracker-body" class="divide-y divide-cream-100 dark:divide-darkborder text-sm">
+                <!-- Diisi via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: INTERACTIVE MICRO-LEARNING                         -->
+      <!-- ========================================================= -->
+      <section id="view-learning" class="tab-view hidden fade-in space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="font-serif text-3xl font-semibold">Micro-Learning Interaktif</h2>
+            <p class="text-sm text-[#5C6661] dark:text-[#A3AEA9] mt-1">Pelajaran singkat 3–5 menit dengan kuis skenario & aksi nyata.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder px-4 py-2.5 rounded-xl shadow-sm">
+            <span class="text-lg">✨</span>
+            <div>
+              <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9]">Total Pengalaman</p>
+              <p id="learning-xp-display" class="text-sm font-bold text-sage-600 dark:text-sage-100">150 XP</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="learning-filters">
+          <!-- Diisi via JS -->
+        </div>
+
+        <div id="learning-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Diisi via JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: SMART JOURNALING & REFLECTION                      -->
+      <!-- ========================================================= -->
+      <section id="view-journal" class="tab-view hidden fade-in space-y-8">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold">Jurnal & Refleksi Cerdas</h2>
+          <p class="text-sm text-[#5C6661] dark:text-[#A3AEA9] mt-1">Pahami emosimu dengan panduan adaptif dan analisis wawasan otomatis.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Kolom Kiri: Form Jurnal Cerdas -->
+          <div class="lg:col-span-7 bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-6">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-3">1. Suasana Hati Saat Ini</label>
+              <div class="grid grid-cols-5 gap-2" id="mood-selector">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label class="text-xs font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9]">2. Tingkat Energi</label>
+                  <span id="energy-label" class="text-xs font-bold text-sage-600 dark:text-sage-100">3 / 5</span>
+                </div>
+                <input id="energy-slider" type="range" min="1" max="5" value="3" oninput="updateEnergyLabel(this.value)" class="w-full accent-sage-500 cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-[#5C6661] dark:text-[#A3AEA9] mt-1">
+                  <span>Rendah</span>
+                  <span>Sedang</span>
+                  <span>Tinggi</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-2">3. Tag Konteks</label>
+                <div class="flex flex-wrap gap-1.5" id="context-tags">
+                  <!-- Diisi via JS -->
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-2">4. Kerangka Refleksi</label>
+              <div class="grid grid-cols-3 gap-2" id="journal-mode-selector">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+
+            <form id="journal-form" onsubmit="saveJournalEntry(event)" class="space-y-4 pt-2 border-t border-cream-200 dark:border-darkborder">
+              <div id="adaptive-prompts-container" class="space-y-4">
+                <!-- Diisi via JS -->
+              </div>
+
+              <button type="submit" class="w-full py-3 bg-sage-500 hover:bg-sage-600 text-white font-semibold text-sm rounded-xl shadow-sm transition-colors">
+                Simpan Jurnal & Dapatkan Smart Insight
+              </button>
+            </form>
+
+            <div id="latest-insight-box" class="hidden p-5 rounded-2xl bg-sage-50 dark:bg-sage-700/20 border border-sage-100 dark:border-sage-700/50 space-y-2 fade-in">
+              <div class="flex items-center gap-2 text-sage-700 dark:text-sage-100 font-semibold text-sm">
+                <span>✨</span> Smart Insight Engine
+              </div>
+              <p id="latest-insight-text" class="text-sm text-[#2C3632] dark:text-[#D5E7E0] leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Analitik Refleksi -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm">
+              <h3 class="font-serif text-lg font-semibold mb-1">Tren Mood (7 Entri Terakhir)</h3>
+              <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mb-4">Visualisasi dinamika emosimu dari waktu ke waktu.</p>
+              <div id="mood-chart-container" class="w-full h-44">
+                <!-- SVG Chart dirender via JS -->
+              </div>
+            </div>
+
+            <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-5">
+              <div>
+                <h3 class="font-serif text-lg font-semibold mb-3">Distribusi Suasana Hati</h3>
+                <div id="mood-distribution" class="space-y-2.5">
+                  <!-- Diisi via JS -->
+                </div>
+              </div>
+              <div class="pt-4 border-t border-cream-200 dark:border-darkborder">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-2.5">Tag Konteks Dominan</h4>
+                <div id="dominant-tags" class="flex flex-wrap gap-2">
+                  <!-- Diisi via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riwayat Jurnal -->
+        <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="font-serif text-xl font-semibold">Riwayat Jurnal</h3>
+            <div class="flex flex-wrap gap-2">
+              <input id="journal-search" type="text" oninput="renderJournalHistory()" placeholder="Cari kata kunci..." class="px-3.5 py-2 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+              <select id="journal-mood-filter" onchange="renderJournalHistory()" class="px-3.5 py-2 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500">
+                <option value="all">Semua Mood</option>
+                <option value="Sangat Baik">Sangat Baik</option>
+                <option value="Tenang">Tenang</option>
+                <option value="Biasa">Biasa</option>
+                <option value="Lelah">Lelah</option>
+                <option value="Cemas">Cemas</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="journal-history-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 5: AI OVERVIEW (GEMINI SYNC)                          -->
+      <!-- ========================================================= -->
+      <section id="view-ai-overview" class="tab-view hidden fade-in space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sage-600 dark:text-sage-100 mb-1">✨ Jembatan Analisis Dua Arah</span>
+            <h2 class="font-serif text-3xl font-semibold">AI Overview (Gemini Sync)</h2>
+            <p class="text-sm text-[#5C6661] dark:text-[#A3AEA9] mt-1">Ekspor data pertumbuhanmu ke Gemini, lalu tempel hasilnya di sini untuk menjadi dasbor evaluasi visual.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- LANGKAH 1: GENERATOR PROMPT CERDAS -->
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-5 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="w-7 h-7 rounded-full bg-sage-500 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="font-serif text-lg font-semibold leading-tight">Generator Prompt Cerdas</h3>
+                  <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9]">Otomatis merangkum target, kebiasaan, belajar, & jurnalmu.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-1">Fokus Analisis</label>
+                  <select id="prompt-focus" onchange="generateGeminiPrompt()" class="w-full px-3 py-2 text-xs rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    <option value="Evaluasi Menyeluruh">Evaluasi Menyeluruh</option>
+                    <option value="Audit Kebiasaan & Produktivitas">Audit Kebiasaan</option>
+                    <option value="Refleksi Emosi & Energi">Emosi & Energi</option>
+                    <option value="Strategi Pencapaian Target">Strategi Target</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-1">Rentang Data</label>
+                  <select id="prompt-range" onchange="generateGeminiPrompt()" class="w-full px-3 py-2 text-xs rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    <option value="7">7 Hari Terakhir</option>
+                    <option value="30">30 Hari Terakhir</option>
+                    <option value="all">Semua Data</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-1">Gaya Mentor</label>
+                  <select id="prompt-style" onchange="generateGeminiPrompt()" class="w-full px-3 py-2 text-xs rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    <option value="Suportif & Hangat">Suportif & Hangat</option>
+                    <option value="Analitis & Objektif">Analitis & Objektif</option>
+                    <option value="Ringkas & Praktis">Ringkas & Praktis</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-1">Catatan Tambahan (Opsional)</label>
+                <input id="prompt-note" type="text" oninput="generateGeminiPrompt()" placeholder="Contoh: Minggu ini saya sedang sibuk deadline kantor..." class="w-full px-3.5 py-2 text-xs rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9]">Prompt Siap Salin</label>
+                  <span id="prompt-char-count" class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">0 karakter</span>
+                </div>
+                <textarea id="generated-prompt-box" readonly rows="8" class="w-full p-3.5 text-xs font-mono leading-relaxed rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder text-[#2C3632] dark:text-[#D1DBD6] focus:outline-none resize-none"></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button onclick="copyGeminiPrompt()" class="flex-1 py-2.5 px-4 bg-sage-500 hover:bg-sage-600 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                <span>📋</span> Salin Prompt
+              </button>
+              <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 bg-cream-100 dark:bg-darkbg hover:bg-cream-200 dark:hover:bg-darkborder text-sm font-semibold rounded-xl border border-cream-200 dark:border-darkborder transition-colors flex items-center justify-center gap-1.5">
+                Buka Gemini ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- LANGKAH 2: INPUT BALIK OUTPUT GEMINI -->
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-5 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-full bg-terra-500 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                  <div>
+                    <h3 class="font-serif text-lg font-semibold leading-tight">Input Output dari Gemini</h3>
+                    <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9]">Tempel seluruh jawaban Gemini (otomatis mendeteksi JSON).</p>
+                  </div>
+                </div>
+                <button type="button" onclick="fillSampleGeminiOutput()" class="text-xs font-semibold text-terra-500 hover:underline shrink-0">Isi Contoh Output</button>
+              </div>
+
+              <div>
+                <textarea id="gemini-output-input" rows="13" placeholder="Tempel jawaban dari Gemini di sini...&#10;&#10;Parser pintar kami akan otomatis mengekstrak blok JSON meski ada teks pengantar atau penutup di luar JSON." class="w-full p-3.5 text-xs font-mono leading-relaxed rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-terra-500"></textarea>
+              </div>
+
+              <div id="gemini-parse-error" class="hidden p-3.5 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-300 leading-relaxed"></div>
+            </div>
+
+            <div class="flex gap-2.5 pt-2">
+              <button onclick="processGeminiOutput()" class="flex-1 py-2.5 px-4 bg-terra-500 hover:bg-terra-600 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
+                ✨ Proses Menjadi Overview
+              </button>
+              <button onclick="clearGeminiInput()" class="py-2.5 px-4 rounded-xl border border-cream-200 dark:border-darkborder text-xs font-semibold hover:bg-cream-100 dark:hover:bg-darkbg">
+                Bersihkan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LANGKAH 3: TAMPILAN VISUAL AI OVERVIEW & RIWAYAT -->
+        <div id="ai-overview-result-section" class="space-y-6">
+          <!-- Diisi via JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-darkcard/95 backdrop-blur-md border-t border-cream-200 dark:border-darkborder px-1 py-2 flex justify-around">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Beranda
+      </button>
+      <button onclick="switchTab('goals')" data-tab="goals" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Target
+      </button>
+      <button onclick="switchTab('learning')" data-tab="learning" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        Belajar
+      </button>
+      <button onclick="switchTab('journal')" data-tab="journal" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+        Jurnal
+      </button>
+      <button onclick="switchTab('ai-overview')" data-tab="ai-overview" class="mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-medium">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+        AI Sync
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: BUAT TARGET BARU & SMART BREAKDOWN                 -->
+  <!-- ========================================================= -->
+  <div id="goal-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-serif text-xl font-semibold">Buat Target & Smart Breakdown</h3>
+        <button onclick="closeGoalModal()" class="p-1.5 rounded-lg hover:bg-cream-100 dark:hover:bg-darkbg text-[#5C6661]">✕</button>
+      </div>
+
+      <div class="mb-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mb-2">Gunakan Template Populer (Opsional)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" onclick="applyGoalTemplate('fitness')" class="text-left p-2.5 rounded-xl border border-cream-200 dark:border-darkborder hover:border-sage-500 text-xs transition-colors">
+            <span class="block font-semibold">🏃 Bugar & Olahraga</span>
+            <span class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">Kesehatan</span>
+          </button>
+          <button type="button" onclick="applyGoalTemplate('reading')" class="text-left p-2.5 rounded-xl border border-cream-200 dark:border-darkborder hover:border-sage-500 text-xs transition-colors">
+            <span class="block font-semibold">📖 Baca 12 Buku</span>
+            <span class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">Belajar</span>
+          </button>
+          <button type="button" onclick="applyGoalTemplate('skill')" class="text-left p-2.5 rounded-xl border border-cream-200 dark:border-darkborder hover:border-sage-500 text-xs transition-colors">
+            <span class="block font-semibold">💻 Skill Digital Baru</span>
+            <span class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">Karier</span>
+          </button>
+        </div>
+      </div>
+
+      <form onsubmit="saveNewGoal(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1.5">Judul Target Besar</label>
+          <input id="goal-title" type="text" required placeholder="Contoh: Lari 5K tanpa henti" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Kategori</label>
+            <select id="goal-category" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500">
+              <option value="Karier">Karier</option>
+              <option value="Kesehatan">Kesehatan</option>
+              <option value="Mindfulness">Mindfulness</option>
+              <option value="Keuangan">Keuangan</option>
+              <option value="Belajar">Belajar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Tenggat Waktu</label>
+            <input id="goal-deadline" type="date" required class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5">Tahapan / Milestones (pisahkan dengan baris baru)</label>
+          <textarea id="goal-milestones" rows="3" required placeholder="Minggu 1: Jalan cepat 20 menit&#10;Minggu 2: Lari ringan 2 km&#10;Minggu 4: Lari 5 km" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1.5">Kebiasaan Mikro Pendukung (otomatis masuk Habit Tracker)</label>
+          <input id="goal-microhabit" type="text" placeholder="Contoh: Peregangan & lari pagi 15 menit" class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeGoalModal()" class="px-4 py-2.5 text-sm font-medium rounded-xl border border-cream-200 dark:border-darkborder hover:bg-cream-100 dark:hover:bg-darkbg">Batal</button>
+          <button type="submit" class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-sage-500 hover:bg-sage-600 text-white shadow-sm">Simpan Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: MICRO-LEARNING STEP-BY-STEP PLAYER                 -->
+  <!-- ========================================================= -->
+  <div id="learning-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <span id="lm-category" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100"></span>
+        <button onclick="closeLearningModal()" class="p-1.5 rounded-lg hover:bg-cream-100 dark:hover:bg-darkbg text-[#5C6661]">✕</button>
+      </div>
+
+      <div class="flex gap-2 mb-6" id="lm-step-bars">
+        <!-- 4 bar progres -->
+      </div>
+
+      <div id="lm-content" class="min-h-[260px]">
+        <!-- Diisi via JS -->
+      </div>
+
+      <div class="flex items-center justify-between pt-6 mt-6 border-t border-cream-200 dark:border-darkborder">
+        <button id="lm-prev-btn" onclick="prevLearningStep()" class="px-4 py-2 text-sm font-medium rounded-xl border border-cream-200 dark:border-darkborder hover:bg-cream-100 dark:hover:bg-darkbg disabled:opacity-40">← Sebelumnya</button>
+        <button id="lm-next-btn" onclick="nextLearningStep()" class="px-5 py-2.5 text-sm font-semibold rounded-xl bg-sage-500 hover:bg-sage-600 text-white shadow-sm">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: DETAIL ENTRI JURNAL                                -->
+  <!-- ========================================================= -->
+  <div id="journal-detail-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 shadow-xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <div id="jd-meta" class="flex items-center gap-2"></div>
+        <button onclick="closeJournalDetail()" class="p-1.5 rounded-lg hover:bg-cream-100 dark:hover:bg-darkbg text-[#5C6661]">✕</button>
+      </div>
+      <div id="jd-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: CLOUD SYNC VIA GITHUB GIST                         -->
+  <!-- ========================================================= -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl fade-in space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-sage-600 dark:text-sage-100">☁️ Database Lintas Perangkat</span>
+          <h3 class="font-serif text-xl font-semibold mt-0.5">Cloud Sync (GitHub Gist)</h3>
+        </div>
+        <button onclick="closeSyncModal()" class="p-1.5 rounded-lg hover:bg-cream-100 dark:hover:bg-darkbg text-[#5C6661]">✕</button>
+      </div>
+
+      <!-- Info Akun Terhubung -->
+      <div id="sync-connected-card" class="hidden p-4 rounded-xl bg-sage-50 dark:bg-sage-700/20 border border-sage-200 dark:border-sage-700/50 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img id="sync-user-avatar" src="" alt="Avatar GitHub" class="w-10 h-10 rounded-full border border-sage-200 dark:border-sage-700 bg-white hidden" onerror="this.classList.add('hidden')" />
+            <div class="min-w-0">
+              <p class="text-sm font-semibold truncate">Terhubung sebagai <span id="sync-username" class="text-sage-700 dark:text-sage-100">@user</span></p>
+              <p id="sync-last-time" class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">Belum pernah disinkronkan</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white dark:bg-darkcard text-sage-700 dark:text-sage-100 border border-sage-200 dark:border-sage-700 shrink-0">Aktif</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-sage-200/70 dark:border-sage-700/40 text-xs">
+          <span class="text-[#5C6661] dark:text-[#A3AEA9] truncate">Gist ID: <code id="sync-gist-id-display" class="font-mono font-semibold text-[#1E2421] dark:text-white">-</code></span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="copyGistId()" class="text-sage-700 dark:text-sage-100 font-semibold hover:underline">Salin</button>
+            <a id="sync-gist-link" href="#" target="_blank" rel="noopener noreferrer" class="text-terra-600 dark:text-terra-100 font-semibold hover:underline">Buka Gist ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Konfigurasi Token -->
+      <div class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold mb-1">GitHub Personal Access Token (Classic, scope: <code class="px-1 py-0.5 rounded bg-cream-100 dark:bg-darkbg">gist</code>)</label>
+          <div class="relative flex gap-2">
+            <input id="sync-token-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="flex-1 px-3.5 py-2.5 text-sm font-mono rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+            <button type="button" onclick="toggleTokenVisibility()" id="sync-token-eye" class="px-3 py-2 rounded-xl border border-cream-200 dark:border-darkborder text-xs font-medium hover:bg-cream-100 dark:hover:bg-darkbg">Lihat</button>
+          </div>
+          <p class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9] mt-1">🔒 Token hanya disimpan lokal di browser ini dan <strong>tidak pernah</strong> ikut diunggah ke Gist.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold mb-1">Gist ID (Opsional — otomatis dicari/dibuat)</label>
+          <input id="sync-gist-id-input" type="text" placeholder="Biarkan kosong untuk Auto-Discovery tumbuh-data.json" class="w-full px-3.5 py-2 text-xs font-mono rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500" />
+        </div>
+
+        <label class="flex items-center justify-between p-3 rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder cursor-pointer">
+          <div>
+            <p class="text-xs font-semibold">Auto-Sync Aktif</p>
+            <p class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">Otomatis simpan ke cloud saat ada perubahan & tarik saat buka web.</p>
+          </div>
+          <input id="sync-auto-toggle" type="checkbox" checked onchange="toggleAutoSync(this.checked)" class="w-4 h-4 accent-sage-500 cursor-pointer" />
+        </label>
+      </div>
+
+      <div id="sync-feedback-box" class="hidden p-3 rounded-xl text-xs leading-relaxed"></div>
+
+      <div id="sync-actions-disconnected" class="space-y-2">
+        <button type="button" onclick="connectAndSyncGist()" id="btn-connect-sync" class="w-full py-2.5 px-4 bg-sage-500 hover:bg-sage-600 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
+          🔗 Hubungkan & Sinkronkan
+        </button>
+      </div>
+
+      <div id="sync-actions-connected" class="hidden space-y-2.5">
+        <button type="button" onclick="smartSyncGist(false)" class="w-full py-2.5 px-4 bg-sage-500 hover:bg-sage-600 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">
+          🔄 Sinkronkan Sekarang (Smart Sync)
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="pullFromGist()" class="py-2 px-3 rounded-xl border border-cream-200 dark:border-darkborder text-xs font-semibold hover:bg-cream-100 dark:hover:bg-darkbg transition-colors">
+            ⬇️ Tarik dari Cloud
+          </button>
+          <button type="button" onclick="pushToGist(false)" class="py-2 px-3 rounded-xl border border-cream-200 dark:border-darkborder text-xs font-semibold hover:bg-cream-100 dark:hover:bg-darkbg transition-colors">
+            ⬆️ Kirim ke Cloud
+          </button>
+        </div>
+        <button type="button" onclick="disconnectGist()" class="w-full py-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors">
+          Putuskan Koneksi GitHub
+        </button>
+      </div>
+
+      <details class="rounded-xl border border-cream-200 dark:border-darkborder bg-cream-50/70 dark:bg-darkbg p-3.5 text-xs">
+        <summary class="font-semibold cursor-pointer select-none">💡 Cara Membuat GitHub Token (1 Menit)</summary>
+        <ol class="list-decimal list-inside space-y-1.5 mt-2.5 text-[#5C6661] dark:text-[#A3AEA9] leading-relaxed">
+          <li>Buka <strong>GitHub → Settings → Developer settings</strong> (paling bawah).</li>
+          <li>Pilih <strong>Personal access tokens → Tokens (classic)</strong>.</li>
+          <li>Klik <strong>Generate new token (classic)</strong>, beri nama mis. <code>Tumbuh Sync</code>.</li>
+          <li>Centang <strong>hanya kotak <code>gist</code></strong>, lalu klik <strong>Generate token</strong>.</li>
+          <li>Salin token (diawali <code>ghp_...</code>) dan tempel di kolom atas di HP & laptopmu.</li>
+        </ol>
+      </details>
+
+      <div class="pt-3 border-t border-cream-200 dark:border-darkborder flex items-center justify-between gap-2">
+        <span class="text-xs font-medium text-[#5C6661] dark:text-[#A3AEA9]">Cadangan Manual:</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="exportLocalJSON()" class="px-3 py-1.5 rounded-lg border border-cream-200 dark:border-darkborder text-xs font-semibold hover:bg-cream-100 dark:hover:bg-darkbg">Export JSON</button>
+          <label class="px-3 py-1.5 rounded-lg border border-cream-200 dark:border-darkborder text-xs font-semibold hover:bg-cream-100 dark:hover:bg-darkbg cursor-pointer">
+            Import JSON
+            <input type="file" accept=".json" onchange="importLocalJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-6 z-50 hidden bg-[#1E2421] dark:bg-white text-white dark:text-[#1E2421] px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 fade-in">
+    <span id="toast-icon">✅</span>
+    <span id="toast-message">Berhasil disimpan</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT UTAMA (LENGKAP & MANDIRI)                      -->
+  <!-- ========================================================= -->
+  <script>
+    // =========================================================================
+    // 1. KONSTANTA & DATA STATIS
+    // =========================================================================
+    const STORAGE_KEY = 'tumbuh_app_data_v1';
+    const SYNC_CONFIG_KEY = 'tumbuh_github_sync_config';
+    const GIST_FILENAME = 'tumbuh-data.json';
+    const MD_FENCE = '\x60\x60\x60'; // Menghindari literal triple-backtick di dalam kode
+    const DAY_LABELS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+
+    const DAILY_QUOTES = [
+      { text: 'Perubahan kecil yang dilakukan secara konsisten akan menciptakan hasil yang luar biasa.', author: 'James Clear' },
+      { text: 'Kita adalah apa yang kita lakukan berulang kali. Keunggulan bukanlah sebuah tindakan, melainkan kebiasaan.', author: 'Aristoteles' },
+      { text: 'Jangan bandingkan bab satu hidupmu dengan bab dua puluh milik orang lain.', author: 'Anonim' },
+      { text: 'Ketenangan pikiran bukan berasal dari tidak adanya masalah, melainkan kemampuan mengelolanya.', author: 'Seneca' },
+      { text: 'Fokuslah pada kemajuan satu persen setiap hari, bukan kesempurnaan instan.', author: 'James Clear' }
+    ];
+
+    const GOAL_TEMPLATES = {
+      fitness: {
+        title: 'Membangun Kebugaran & Rutinitas Lari 5K',
+        category: 'Kesehatan',
+        milestones: [
+          'Minggu 1: Jalan cepat 20 menit, 4 kali seminggu',
+          'Minggu 2: Kombinasi jalan & jogging ringan 2 km',
+          'Minggu 3: Jogging stabil 3.5 km tanpa berhenti',
+          'Minggu 4: Lari santai 5 km penuh'
+        ],
+        microHabit: 'Peregangan & jalan pagi 15 menit'
+      },
+      reading: {
+        title: 'Menyelesaikan 12 Buku Non-Fiksi Tahun Ini',
+        category: 'Belajar',
+        milestones: [
+          'Pilih 3 buku prioritas pengembangan diri',
+          'Selesaikan buku pertama & tulis 5 poin ringkasan',
+          'Bangun rutinitas membaca sebelum tidur',
+          'Terapkan minimal 1 wawasan buku setiap bulan'
+        ],
+        microHabit: 'Baca buku 15 menit sebelum tidur'
+      },
+      skill: {
+        title: 'Menguasai Skill Digital Baru & Membuat Portofolio',
+        category: 'Karier',
+        milestones: [
+          'Tentukan satu skill utama & kumpulkan kurikulum',
+          'Selesaikan kelas dasar & latihan praktik harian',
+          'Bangun 1 proyek mini mandiri untuk portofolio',
+          'Bagikan hasil belajar secara publik untuk umpan balik'
+        ],
+        microHabit: 'Latihan praktik skill 25 menit (1 Pomodoro)'
+      }
+    };
+
+    const LEARNING_MODULES = [
+      {
+        id: 'atomic-habits',
+        category: 'Produktivitas',
+        duration: '4 mnt',
+        xp: 50,
+        icon: '⚡',
+        title: 'Aturan 2 Menit untuk Memulai Kebiasaan',
+        summary: 'Cara mengatasi rasa malas dan prokrastinasi dengan mengecilkan langkah awal kebiasaan.',
+        concept: 'Saat sebuah kebiasaan baru terasa berat, otak secara alami akan menundanya. Aturan 2 Menit dari James Clear menyarankan agar kamu memulai versi paling kecil dari kebiasaanmu yang bisa diselesaikan dalam waktu kurang dari dua menit.',
+        keyPoints: [
+          'Bukan "olahraga 1 jam", mulai dari "pakai sepatu olahraga".',
+          'Bukan "baca 1 bab buku", mulai dari "baca 1 halaman".',
+          'Kunci utamanya adalah hadir dan membentuk identitas konsisten.'
+        ],
+        exampleTitle: 'Contoh Nyata: Rina & Jurnal Malam',
+        exampleText: 'Awalnya Rina gagal menulis jurnal karena menargetkan 2 halaman penuh setiap malam. Setelah memakai Aturan 2 Menit, ia hanya menulis 1 kalimat rasa syukur sebelum tidur. Dalam 3 minggu, kebiasaan itu otomatis bertahan bahkan saat ia lelah.',
+        quiz: {
+          question: 'Kamu ingin membangun kebiasaan meditasi rutin, tetapi sering menundanya karena merasa tidak punya waktu 20 menit. Apa langkah terbaik menurut Aturan 2 Menit?',
+          options: [
+            { text: 'Menunggu jadwal kerja benar-benar kosong minggu depan.', correct: false, feedback: 'Menunda membuat momentum hilang. Kebiasaan dibangun di tengah rutinitas nyata.' },
+            { text: 'Mulai dengan duduk tenang dan tarik napas dalam selama 1–2 menit setiap pagi.', correct: true, feedback: 'Tepat! Langkah sekecil 1–2 menit menghilangkan hambatan mental dan melatih konsistensi.' },
+            { text: 'Langsung memaksa diri bangun 1 jam lebih pagi mulai besok.', correct: false, feedback: 'Perubahan drastis justru meningkatkan risiko kelelahan dan berhenti di hari ke-3.' }
+          ]
+        },
+        actionHabit: 'Tarik napas sadar & fokus 2 menit setiap pagi',
+        actionSummary: 'Terapkan aturan 2 menit selama 7 hari berturut-turut sebelum meningkatkan durasi.'
+      },
+      {
+        id: 'deep-work',
+        category: 'Fokus',
+        duration: '5 mnt',
+        xp: 60,
+        icon: '🎯',
+        title: 'Deep Work: Fokus Tajam Tanpa Distraksi',
+        summary: 'Teknik blok waktu terstruktur untuk menyelesaikan pekerjaan bernilai tinggi lebih cepat.',
+        concept: 'Setiap kali kita melirik notifikasi HP saat bekerja, otak membutuhkan waktu 15–23 menit untuk kembali ke fokus puncak. Deep Work adalah kemampuan memusatkan perhatian penuh pada tugas penting dalam blok waktu bebas gangguan.',
+        keyPoints: [
+          'Gunakan blok waktu 25–50 menit dengan mode "Jangan Ganggu" aktif.',
+          'Tutup tab browser yang tidak relevan dengan tugas saat ini.',
+          'Jeda istirahat 5–10 menit tanpa membuka media sosial.'
+        ],
+        exampleTitle: 'Contoh Nyata: Dimas & Laporan Mingguan',
+        exampleText: 'Biasanya Dimas menyelesaikan laporan dalam 4 jam karena diselingi chat. Dengan menerapkan 2 sesi Deep Work masing-masing 45 menit (HP ditaruh di ruangan lain), ia menyelesaikannya dalam 1,5 jam dengan kualitas lebih rapi.',
+        quiz: {
+          question: 'Saat baru mulai fokus selama 10 menit, kamu tiba-tiba teringat ingin mengecek grup chat kantor. Apa yang sebaiknya dilakukan?',
+          options: [
+            { text: 'Cek sebentar saja, lalu langsung kembali bekerja.', correct: false, feedback: 'Satu pengecekan singkat memicu "attention residue" yang menurunkan kualitas fokus selama belasan menit.' },
+            { text: 'Catat keinginan tersebut di kertas samping, lalu lanjutkan sampai timer blok waktu selesai.', correct: true, feedback: 'Benar! Menulisnya membuat pikiran tenang tanpa memutus alur fokus utama.' },
+            { text: 'Matikan timer dan istirahat dulu selama setengah jam.', correct: false, feedback: 'Berhenti terlalu cepat justru melatih otak untuk mudah terdistraksi.' }
+          ]
+        },
+        actionHabit: '1 sesi Deep Work 25 menit bebas HP',
+        actionSummary: 'Pilih satu tugas paling penting hari ini dan kerjakan tanpa notifikasi selama 25 menit.'
+      },
+      {
+        id: 'cognitive-reframing',
+        category: 'Mindfulness',
+        duration: '4 mnt',
+        xp: 50,
+        icon: '🌿',
+        title: 'Reframing: Mengelola Pikiran Negatif',
+        summary: 'Ubah kritik batin yang melumpuhkan menjadi perspektif yang lebih realistis dan konstruktif.',
+        concept: 'Bukan hanya peristiwa yang menentukan perasaan kita, melainkan cara kita menafsirkannya. Cognitive Reframing adalah latihan mengenali pikiran otomatis yang ekstrem, menguji kebenarannya, dan menggantinya dengan sudut pandang yang lebih seimbang.',
+        keyPoints: [
+          'Sadari kata-kata ekstrem seperti "selalu", "tidak pernah", atau "pasti gagal".',
+          'Tanyakan: "Apakah saya punya bukti nyata untuk kesimpulan ini?"',
+          'Ubah menjadi kalimat netral yang fokus pada proses belajar.'
+        ],
+        exampleTitle: 'Contoh Nyata: Gagal Presentasi',
+        exampleText: 'Alih-alih berpikir "Aku tidak berbakat bicara di depan umum", reframing mengubahnya menjadi "Bagian tanya jawab tadi memang kurang siap, tapi aku bisa menyiapkan 3 poin latihan tambahan untuk presentasi berikutnya."',
+        quiz: {
+          question: 'Kamu melewatkan jadwal olahraga selama 2 hari berturut-turut dan muncul pikiran "Percuma, aku memang tidak bisa konsisten". Kalimat reframing terbaik adalah:',
+          options: [
+            { text: '"Tidak apa-apa berhenti saja bulan ini dan coba lagi tahun depan."', correct: false, feedback: 'Ini justru memperkuat pola menyerah saat terjadi jeda kecil.' },
+            { text: '"Minggu ini memang padat, tapi 2 hari terlewat tidak menghapus usahaku. Aku lanjutkan 10 menit hari ini."', correct: true, feedback: 'Sangat baik! Sudut pandang ini realistis, penuh welas asih, dan langsung mengarah ke solusi.' },
+            { text: '"Aku harus menghukum diri dengan olahraga 3 jam besok."', correct: false, feedback: 'Pendekatan ekstrem sering memicu cedera dan kelelahan mental.' }
+          ]
+        },
+        actionHabit: 'Tulis 1 kalimat reframing saat merasa terbebani',
+        actionSummary: 'Tangkap satu pikiran negatif hari ini dan tulis ulang dengan nada seperti menyemangati sahabat.'
+      },
+      {
+        id: 'energy-management',
+        category: 'Kesehatan',
+        duration: '3 mnt',
+        xp: 45,
+        icon: '🔋',
+        title: 'Kelola Energi, Bukan Sekadar Waktu',
+        summary: 'Menyelaraskan tugas berat dengan ritme energi alami tubuhmu agar tidak mudah burnout.',
+        concept: 'Semua orang memiliki 24 jam yang sama, tetapi kapasitas energi fisik dan mental berubah sepanjang hari. Memaksa diri melakukan tugas analisis berat saat energi berada di titik terendah hanya membuang waktu dan menurunkan semangat.',
+        keyPoints: [
+          'Identifikasi jam puncak fokusmu (pagi, siang, atau malam).',
+          'Jadwalkan pekerjaan kreatif/strategis di jam puncak tersebut.',
+          'Gunakan waktu energi rendah untuk tugas ringan atau istirahat sadar.'
+        ],
+        exampleTitle: 'Contoh Nyata: Audit Jam Produktif',
+        exampleText: 'Sari menyadari pikirannya paling jernih pukul 08.00–11.00. Ia memindahkan jadwal balas email dan rapat administratif ke pukul 14.00, lalu menyimpan waktu pagi khusus untuk menulis dan merancang strategi.',
+        quiz: {
+          question: 'Pada pukul 15.00 tubuhmu terasa mengantuk berat, namun kamu masih punya tugas membuat konsep proyek dan merapikan file folder. Apa strategi terbaik?',
+          options: [
+            { text: 'Minum 3 cangkir kopi lalu memaksa membuat konsep proyek.', correct: false, feedback: 'Kafein berlebih sore hari mengganggu kualitas tidur dan merusak energi besok.' },
+            { text: 'Ambil jeda jalan kaki/minum air 5 menit, kerjakan merapikan file sekarang, lalu jadwalkan konsep di jam puncak energi besok pagi.', correct: true, feedback: 'Tepat! Menyelaraskan beban tugas dengan tingkat energi membuat hasil kerja jauh lebih baik.' },
+            { text: 'Menatap layar terus sambil berharap inspirasi datang sendiri.', correct: false, feedback: 'Ini membuang energi mental tanpa hasil nyata.' }
+          ]
+        },
+        actionHabit: 'Minum segelas air & jalan santai 5 menit saat energi turun',
+        actionSummary: 'Perhatikan tingkat energimu pagi, siang, dan malam di fitur Jurnal Cerdas.'
+      },
+      {
+        id: 'active-reflection',
+        category: 'Refleksi',
+        duration: '4 mnt',
+        xp: 55,
+        icon: '🪞',
+        title: 'Seni Refleksi Mingguan untuk Kemajuan Nyata',
+        summary: 'Format 3 pertanyaan sederhana setiap akhir pekan untuk mengevaluasi arah pertumbuhanmu.',
+        concept: 'Pengalaman saja tidak otomatis membuat kita bertumbuh; refleksi atas pengalamanlah yang melakukannya. Tanpa jeda evaluasi, kita rentan mengulang pola sibuk yang sama tanpa mendekati target sebenarnya.',
+        keyPoints: [
+          'Apa 1 hal kecil yang berjalan baik minggu ini?',
+          'Apa hambatan terbesar yang menguras energiku?',
+          'Apa 1 penyesuaian realistis untuk minggu depan?'
+        ],
+        exampleTitle: 'Contoh Nyata: Ritual Minggu Sore',
+        exampleText: 'Setiap Minggu pukul 16.00, Andi meluangkan 10 menit bersama teh hangat dan jurnalnya untuk merayakan pencapaian kecil serta memilih hanya 3 prioritas utama untuk minggu baru.',
+        quiz: {
+          question: 'Mengapa refleksi mingguan sebaiknya selalu diakhiri dengan "1 penyesuaian kecil"?',
+          options: [
+            { text: 'Agar catatan jurnal terlihat lebih panjang dan rapi.', correct: false, feedback: 'Kualitas refleksi diukur dari aksi nyatanya, bukan panjang tulisannya.' },
+            { text: 'Agar wawasan berubah menjadi tindakan spesifik yang bisa dieksekusi di minggu berikutnya.', correct: true, feedback: 'Benar! Refleksi tanpa aksi hanya menjadi lamunan; satu penyesuaian kecil menjaga momentum.' },
+            { text: 'Karena wajib mengganti seluruh target setiap minggu.', correct: false, feedback: 'Target besar tetap dijaga; yang disesuaikan adalah strateginya.' }
+          ]
+        },
+        actionHabit: 'Refleksi mingguan 10 menit setiap akhir pekan',
+        actionSummary: 'Gunakan tab AI Overview (Gemini Sync) di akhir pekan untuk mendapat evaluasi menyeluruh.'
+      }
+    ];
+
+    const MOODS = [
+      { id: 'Sangat Baik', label: 'Sangat Baik', emoji: '😄', score: 5, color: '#3B6E5C' },
+      { id: 'Tenang', label: 'Tenang', emoji: '😌', score: 4, color: '#5C917D' },
+      { id: 'Biasa', label: 'Biasa', emoji: '😐', score: 3, color: '#C5A55A' },
+      { id: 'Lelah', label: 'Lelah', emoji: '😔', score: 2, color: '#D97757' },
+      { id: 'Cemas', label: 'Cemas', emoji: '😟', score: 1, color: '#B84B4B' }
+    ];
+
+    const CONTEXT_TAGS = ['Pekerjaan', 'Belajar', 'Kesehatan', 'Keluarga', 'Sosial', 'Istirahat', 'Keuangan', 'Pribadi'];
+
+    const JOURNAL_MODES = [
+      { id: 'Harian', label: 'Check-In Harian', desc: 'Cepat & menyeluruh' },
+      { id: 'Syukur', label: 'Jurnal Syukur', desc: 'Fokus hal positif' },
+      { id: 'Evaluasi', label: 'Urai Masalah', desc: 'Cari jalan keluar' }
+    ];
+
+    const ADAPTIVE_PROMPTS = {
+      Harian: {
+        high: [
+          'Hal apa yang membuat energimu bersinar hari ini?',
+          'Bagaimana kamu bisa menjaga atau membagikan momentum baik ini besok?'
+        ],
+        mid: [
+          'Ceritakan satu momen kecil yang cukup berkesan hari ini.',
+          'Satu hal kecil apa yang bisa membuat harimu besok terasa lebih bermakna?'
+        ],
+        low: [
+          'Apa hal paling menguras tenaga yang terjadi hari ini?',
+          'Apa bentuk istirahat paling lembut yang benar-benar kamu butuhkan malam ini?'
+        ]
+      },
+      Syukur: {
+        high: [
+          'Sebutkan 3 hal—besar maupun sederhana—yang membuatmu merasa beruntung hari ini.',
+          'Siapa orang yang kehadirannya patut kamu syukuri minggu ini?'
+        ],
+        mid: [
+          'Tuliskan 2 kemudahan kecil yang sempat luput dari perhatianmu hari ini.',
+          'Kualitas baik apa pada dirimu sendiri yang ingin kamu apresiasi sekarang?'
+        ],
+        low: [
+          'Meski hari terasa berat, hal kecil apa yang tetap berhasil kamu lewati hari ini?',
+          'Sebutkan 1 kenyamanan sederhana (mis. udara sejuk, minuman hangat, kasur nyaman) yang ada di dekatmu.'
+        ]
+      },
+      Evaluasi: {
+        high: [
+          'Strategi apa yang bekerja paling efektif hari ini?',
+          'Apakah ada peluang berkembang yang bisa kamu optimalkan selangkah lebih maju?'
+        ],
+        mid: [
+          'Bagian mana dari rutinitasmu yang terasa kurang efisien hari ini?',
+          'Apa 1 penyesuaian sederhana yang layak dicoba besok?'
+        ],
+        low: [
+          'Apa inti masalah yang sebenarnya paling membebani pikiranmu saat ini?',
+          'Dari seluruh masalah itu, bagian kecil mana yang berada di bawah kendalimu?'
+        ]
+      }
+    };
+
+    function getDefaultData() {
+      const today = new Date();
+      const dStr = (offsetDays) => {
+        const d = new Date(today);
+        d.setDate(d.getDate() + offsetDays);
+        return d.toISOString();
+      };
+      const deadlineStr = (offsetDays) => {
+        const d = new Date(today);
+        d.setDate(d.getDate() + offsetDays);
+        return d.toISOString().split('T')[0];
+      };
+
+      return {
+        theme: 'light',
+        xp: 150,
+        goals: [
+          {
+            id: 'goal_demo_1',
+            title: 'Bangun Konsistensi Membaca & Fokus Pagi',
+            category: 'Belajar',
+            deadline: deadlineStr(30),
+            milestones: [
+              { text: 'Pilih 2 buku non-fiksi prioritas', done: true },
+              { text: 'Siapkan sudut baca tanpa HP di pagi hari', done: true },
+              { text: 'Selesaikan bab 1–3 dengan catatan ringkas', done: false },
+              { text: 'Terapkan 1 ide utama ke rutinitas kerja', done: false }
+            ]
+          },
+          {
+            id: 'goal_demo_2',
+            title: 'Menjaga Kebugaran & Kualitas Tidur',
+            category: 'Kesehatan',
+            deadline: deadlineStr(45),
+            milestones: [
+              { text: 'Kurangi layar 30 menit sebelum tidur', done: true },
+              { text: 'Jalan kaki santai minimal 3x seminggu', done: false },
+              { text: 'Minum 2 liter air putih per hari', done: false }
+            ]
+          }
+        ],
+        habits: [
+          { id: 'hab_1', title: 'Minum air putih saat bangun tidur', category: 'Kesehatan', days: [true, true, true, false, false, false, false] },
+          { id: 'hab_2', title: 'Baca buku minimal 10 menit', category: 'Belajar', days: [true, false, true, false, false, false, false] },
+          { id: 'hab_3', title: 'Peregangan & napas sadar 2 menit', category: 'Mindfulness', days: [true, true, false, false, false, false, false] }
+        ],
+        completedModules: ['atomic-habits'],
+        journals: [
+          {
+            id: 'jrn_demo_1',
+            date: dStr(-3),
+            mood: 'Tenang',
+            energy: 4,
+            mode: 'Syukur',
+            tags: ['Belajar', 'Pribadi'],
+            answers: [
+              { prompt: 'Tuliskan 2 kemudahan kecil yang sempat luput dari perhatianmu hari ini.', text: 'Pagi ini udara sangat sejuk dan aku sempat membaca 12 halaman buku tanpa buru-buru.' },
+              { prompt: 'Kualitas baik apa pada dirimu sendiri yang ingin kamu apresiasi sekarang?', text: 'Mampu menahan diri untuk tidak langsung membuka media sosial begitu bangun.' }
+            ],
+            insight: 'Kamu terlihat lebih tenang saat memulai pagi tanpa distraksi digital. Mempertahankan ritual 10 menit di awal hari memberi fondasi energi positif sepanjang hari.'
+          },
+          {
+            id: 'jrn_demo_2',
+            date: dStr(-1),
+            mood: 'Lelah',
+            energy: 2,
+            mode: 'Harian',
+            tags: ['Pekerjaan', 'Istirahat'],
+            answers: [
+              { prompt: 'Apa hal paling menguras tenaga yang terjadi hari ini?', text: 'Rapat beruntun sepanjang siang membuat kepala terasa penuh saat sore hari.' },
+              { prompt: 'Apa bentuk istirahat paling lembut yang benar-benar kamu butuhkan malam ini?', text: 'Tidur lebih cepat tanpa membawa HP ke tempat tidur dan mendengarkan musik pelan.' }
+            ],
+            insight: 'Pekerjaan yang padat tampak menguras energimu belakangan ini. Menjaga jeda 5 menit antar rapat dan tidur lebih awal adalah langkah pemulihan paling cerdas.'
+          }
+        ],
+        aiOverviews: [],
+        activeOverviewId: null,
+        lastModified: new Date().toISOString()
+      };
+    }
+
+    // =========================================================================
+    // 2. STATE GLOBAL, STORAGE, UTILITAS & NAVIGASI
+    // =========================================================================
+    let appState = loadState();
+    let syncConfig = loadSyncConfig();
+    let syncDebounceTimer = null;
+    let isPullingFromCloud = false;
+    let currentTab = 'dashboard';
+    let learningFilter = 'Semua';
+
+    // State Player Micro-Learning
+    let activeModuleId = null;
+    let activeModuleStep = 0;
+    let selectedQuizOption = null;
+
+    // State Form Jurnal
+    let selectedMood = 'Tenang';
+    let selectedTags = ['Pribadi'];
+    let selectedJournalMode = 'Harian';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultData();
+        const parsed = JSON.parse(raw);
+        const defaults = getDefaultData();
+        if (!Array.isArray(parsed.goals)) parsed.goals = defaults.goals;
+        if (!Array.isArray(parsed.habits)) parsed.habits = defaults.habits;
+        if (!Array.isArray(parsed.completedModules)) parsed.completedModules = [];
+        if (!Array.isArray(parsed.journals)) parsed.journals = [];
+        if (!Array.isArray(parsed.aiOverviews)) parsed.aiOverviews = [];
+        if (parsed.activeOverviewId === undefined) parsed.activeOverviewId = parsed.aiOverviews[0]?.id || null;
+        if (!parsed.lastModified) parsed.lastModified = new Date(0).toISOString();
+        if (typeof parsed.xp !== 'number') parsed.xp = 0;
+        if (!parsed.theme) parsed.theme = 'light';
+        return parsed;
+      } catch (e) {
+        return getDefaultData();
+      }
+    }
+
+    function saveState(skipCloudSync = false) {
+      try {
+        if (!skipCloudSync) {
+          appState.lastModified = new Date().toISOString();
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+
+        // Picu Auto-Sync (debounce 2.5 detik) jika terhubung
+        if (!skipCloudSync && !isPullingFromCloud && syncConfig.token && syncConfig.gistId && syncConfig.autoSync) {
+          clearTimeout(syncDebounceTimer);
+          updateSyncStatusUI('syncing', 'Menyimpan...');
+          syncDebounceTimer = setTimeout(() => {
+            pushToGist(true);
+          }, 2500);
+        }
+      } catch (e) {
+        console.error('Gagal menyimpan data:', e);
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayDayIndex() {
+      const jsDay = new Date().getDay(); // 0 = Min, 1 = Sen, ...
+      return jsDay === 0 ? 6 : jsDay - 1;
+    }
+
+    function formatDateID(isoString) {
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (e) {
+        return '-';
+      }
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '✅') {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-message').textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function applyTheme() {
+      const isDark = appState.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      const dIcon = document.getElementById('theme-icon-desktop');
+      const dLabel = document.getElementById('theme-label-desktop');
+      const mIcon = document.getElementById('theme-icon-mobile');
+      if (dIcon) dIcon.textContent = isDark ? '☀️' : '🌙';
+      if (dLabel) dLabel.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+      if (mIcon) mIcon.textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      renderJournalAnalytics();
+      renderAIOverview();
+    }
+
+    function addXP(amount) {
+      appState.xp = (appState.xp || 0) + amount;
+      updateXPUI();
+      saveState();
+    }
+
+    function updateXPUI() {
+      const xp = appState.xp || 0;
+      const level = Math.floor(xp / 200) + 1;
+      const progress = Math.min(100, Math.round(((xp % 200) / 200) * 100));
+
+      const lbl = document.getElementById('sidebar-level-label');
+      const sXp = document.getElementById('sidebar-xp');
+      const sBar = document.getElementById('sidebar-xp-bar');
+      const mXp = document.getElementById('mobile-xp');
+      const lXp = document.getElementById('learning-xp-display');
+
+      if (lbl) lbl.textContent = `Level ${level}`;
+      if (sXp) sXp.textContent = `${xp} XP`;
+      if (sBar) sBar.style.width = `${progress}%`;
+      if (mXp) mXp.textContent = `${xp} XP`;
+      if (lXp) lXp.textContent = `${xp} XP`;
+    }
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('fade-in');
+        void target.offsetWidth;
+        target.classList.add('fade-in');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+          active
+            ? 'bg-sage-500 text-white shadow-sm'
+            : 'text-[#4F5A54] dark:text-[#B4C0BA] hover:bg-cream-100 dark:hover:bg-darkbg'
+        }`;
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `mobile-nav-btn flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-semibold transition-colors ${
+          active ? 'text-sage-600 dark:text-sage-100 bg-sage-50 dark:bg-sage-700/30' : 'text-[#5C6661] dark:text-[#A3AEA9]'
+        }`;
+      });
+
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'goals') renderGoalsAndHabits();
+      if (tabId === 'learning') renderLearning();
+      if (tabId === 'journal') {
+        renderJournalAnalytics();
+        renderJournalHistory();
+      }
+      if (tabId === 'ai-overview') {
+        generateGeminiPrompt();
+        renderAIOverview();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 3. BERANDA (DASHBOARD)
+    // =========================================================================
+    function getBestWeeklyStreak() {
+      let best = 0;
+      appState.habits.forEach(h => {
+        let cur = 0;
+        (h.days || []).forEach(done => {
+          if (done) {
+            cur++;
+            if (cur > best) best = cur;
+          } else {
+            cur = 0;
+          }
+        });
+      });
+      return best;
+    }
+
+    function calculateGoalProgress(goal) {
+      if (!goal.milestones || goal.milestones.length === 0) return 0;
+      const doneCount = goal.milestones.filter(m => m.done).length;
+      return Math.round((doneCount / goal.milestones.length) * 100);
+    }
+
+    function renderDashboard() {
+      const now = new Date();
+      const hour = now.getHours();
+      let greet = 'Selamat malam';
+      if (hour < 11) greet = 'Selamat pagi';
+      else if (hour < 15) greet = 'Selamat siang';
+      else if (hour < 18) greet = 'Selamat sore';
+
+      document.getElementById('greeting-text').textContent = `${greet}, terus bertumbuh 🌱`;
+      document.getElementById('greeting-date').textContent = now.toLocaleDateString('id-ID', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
+
+      const quoteIdx = now.getDate() % DAILY_QUOTES.length;
+      document.getElementById('daily-quote').textContent = `"${DAILY_QUOTES[quoteIdx].text}"`;
+      document.getElementById('daily-quote-author').textContent = `— ${DAILY_QUOTES[quoteIdx].author}`;
+
+      // Metrik Target
+      const avgGoalPct = appState.goals.length
+        ? Math.round(appState.goals.reduce((acc, g) => acc + calculateGoalProgress(g), 0) / appState.goals.length)
+        : 0;
+      document.getElementById('metric-goals').textContent = `${avgGoalPct}%`;
+      document.getElementById('metric-goals-sub').textContent = `${appState.goals.length} target aktif`;
+
+      // Metrik Streak, Learning, Jurnal
+      document.getElementById('metric-streak').textContent = `${getBestWeeklyStreak()} Hari`;
+      document.getElementById('metric-learning').textContent = `${appState.completedModules.length}/${LEARNING_MODULES.length}`;
+      document.getElementById('metric-journals').textContent = `${appState.journals.length}`;
+
+      // Kartu Ringkasan AI Overview Terbaru
+      const aiCard = document.getElementById('dashboard-ai-overview-card');
+      const activeOv = appState.aiOverviews.find(o => o.id === appState.activeOverviewId) || appState.aiOverviews[0];
+      if (activeOv) {
+        aiCard.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100">✨ AI Overview Terbaru</span>
+                <span class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">${escapeHtml(formatDateID(activeOv.createdAt))}</span>
+              </div>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug">${escapeHtml(activeOv.headline)}</h3>
+              <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] line-clamp-2">"${escapeHtml(activeOv.mantra || activeOv.summary)}"</p>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+              <div class="text-center">
+                <p class="font-serif text-3xl font-bold text-sage-600 dark:text-sage-100 leading-none">${activeOv.growthScore}</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-[#5C6661] dark:text-[#A3AEA9] mt-1">Skor</p>
+              </div>
+              <button onclick="switchTab('ai-overview')" class="px-4 py-2 rounded-xl bg-sage-500 hover:bg-sage-600 text-white text-xs font-semibold transition-colors">Buka</button>
+            </div>
+          </div>
+        `;
+      } else {
+        aiCard.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-terra-500">✨ Baru: Gemini Sync</span>
+              <h3 class="font-serif text-lg font-semibold">Dapatkan Evaluasi Cerdas dari Gemini</h3>
+              <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9]">Ubah seluruh catatan target, kebiasaan, dan jurnalmu menjadi ringkasan visual yang mudah dipahami.</p>
+            </div>
+            <button onclick="switchTab('ai-overview')" class="px-4 py-2.5 rounded-xl bg-terra-500 hover:bg-terra-600 text-white text-xs font-semibold shrink-0 transition-colors">
+              Buat Prompt →
+            </button>
+          </div>
+        `;
+      }
+
+      // Kebiasaan Hari Ini
+      const todayIdx = getTodayDayIndex();
+      const habitsEl = document.getElementById('dashboard-habits-list');
+      const doneToday = appState.habits.filter(h => h.days && h.days[todayIdx]).length;
+      document.getElementById('today-habit-summary').textContent = `${doneToday} dari ${appState.habits.length} kebiasaan selesai hari ini (${DAY_LABELS[todayIdx]}).`;
+
+      if (appState.habits.length === 0) {
+        habitsEl.innerHTML = `<p class="text-sm text-[#5C6661] dark:text-[#A3AEA9] py-4 text-center">Belum ada kebiasaan mikro. Tambahkan di menu Target & Kebiasaan!</p>`;
+      } else {
+        habitsEl.innerHTML = appState.habits.map(h => {
+          const isDone = Boolean(h.days && h.days[todayIdx]);
+          return `
+            <button onclick="toggleHabitDay('${escapeHtml(h.id)}', ${todayIdx})" class="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all text-left ${
+              isDone
+                ? 'bg-sage-50 dark:bg-sage-700/20 border-sage-200 dark:border-sage-700/50'
+                : 'bg-cream-50/60 dark:bg-darkbg border-cream-200 dark:border-darkborder hover:border-sage-400'
+            }">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-6 h-6 rounded-lg flex items-center justify-center border shrink-0 transition-colors ${
+                  isDone ? 'bg-sage-500 border-sage-500 text-white text-xs' : 'border-gray-300 dark:border-darkborder bg-white dark:bg-darkcard'
+                }">${isDone ? '✓' : ''}</span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium truncate ${isDone ? 'line-through text-[#5C6661] dark:text-[#A3AEA9]' : ''}">${escapeHtml(h.title)}</p>
+                  <p class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">${escapeHtml(h.category || 'Umum')}</p>
+                </div>
+              </div>
+              <span class="text-xs font-semibold shrink-0 ${isDone ? 'text-sage-600 dark:text-sage-100' : 'text-[#5C6661] dark:text-[#A3AEA9]'}">
+                ${isDone ? 'Selesai' : 'Tandai'}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Rekomendasi Modul Belajar
+      const recMod = LEARNING_MODULES.find(m => !appState.completedModules.includes(m.id)) || LEARNING_MODULES[0];
+      const recEl = document.getElementById('dashboard-recommended-module');
+      const isRecDone = appState.completedModules.includes(recMod.id);
+      recEl.innerHTML = `
+        <div class="flex items-start gap-3 mb-3">
+          <span class="text-2xl">${recMod.icon}</span>
+          <div>
+            <h4 class="font-serif text-base font-semibold leading-snug">${escapeHtml(recMod.title)}</h4>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1 line-clamp-2">${escapeHtml(recMod.summary)}</p>
+          </div>
+        </div>
+        <button onclick="openLearningModal('${recMod.id}')" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors ${
+          isRecDone
+            ? 'bg-cream-100 dark:bg-darkbg text-sage-700 dark:text-sage-100 hover:bg-cream-200'
+            : 'bg-terra-500 hover:bg-terra-600 text-white shadow-sm'
+        }">
+          ${isRecDone ? 'Ulas Kembali Modul' : `Mulai Belajar (+${recMod.xp} XP)`}
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 4. TARGET & KEBIASAAN (GOAL & HABIT BREAKDOWN)
+    // =========================================================================
+    function renderGoalsAndHabits() {
+      const grid = document.getElementById('goals-grid');
+      if (appState.goals.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 bg-white dark:bg-darkcard border border-dashed border-cream-200 dark:border-darkborder rounded-2xl p-8 text-center">
+            <p class="font-serif text-lg font-semibold mb-1">Belum ada target aktif</p>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mb-4">Gunakan tombol "Buat Target Baru" untuk memecah impianmu menjadi tahapan nyata.</p>
+            <button onclick="openGoalModal()" class="px-4 py-2 bg-sage-500 text-white text-xs font-semibold rounded-xl">Buat Target Pertama</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = appState.goals.map(goal => {
+          const pct = calculateGoalProgress(goal);
+          return `
+            <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100">${escapeHtml(goal.category || 'Target')}</span>
+                  <button onclick="deleteGoal('${escapeHtml(goal.id)}')" class="text-xs text-[#5C6661] hover:text-red-500 px-1.5 py-0.5 rounded" title="Hapus target">✕</button>
+                </div>
+                <h4 class="font-serif text-lg font-semibold leading-snug">${escapeHtml(goal.title)}</h4>
+                <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-1">Tenggat: ${escapeHtml(goal.deadline || '-')}</p>
+
+                <div class="mt-4">
+                  <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                    <span class="text-[#5C6661] dark:text-[#A3AEA9]">Progres Tahapan</span>
+                    <span class="text-sage-600 dark:text-sage-100">${pct}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-cream-200 dark:bg-darkborder rounded-full overflow-hidden">
+                    <div class="h-full bg-sage-500 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+
+                <div class="mt-4 space-y-2">
+                  ${(goal.milestones || []).map((m, idx) => `
+                    <button onclick="toggleMilestone('${escapeHtml(goal.id)}', ${idx})" class="w-full flex items-start gap-2.5 text-left text-xs p-2 rounded-lg hover:bg-cream-50 dark:hover:bg-darkbg transition-colors">
+                      <span class="w-4 h-4 mt-0.5 rounded border flex items-center justify-center shrink-0 text-[10px] ${
+                        m.done ? 'bg-sage-500 border-sage-500 text-white' : 'border-gray-300 dark:border-darkborder'
+                      }">${m.done ? '✓' : ''}</span>
+                      <span class="${m.done ? 'line-through text-[#5C6661] dark:text-[#A3AEA9]' : ''}">${escapeHtml(m.text)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Tabel Habit Tracker
+      const tbody = document.getElementById('habit-tracker-body');
+      const todayIdx = getTodayDayIndex();
+      if (appState.habits.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-xs text-[#5C6661] dark:text-[#A3AEA9]">Belum ada kebiasaan. Tambahkan lewat kolom di atas!</td></tr>`;
+      } else {
+        tbody.innerHTML = appState.habits.map(h => {
+          const days = Array.isArray(h.days) && h.days.length === 7 ? h.days : [false, false, false, false, false, false, false];
+          const doneCount = days.filter(Boolean).length;
+          const pct = Math.round((doneCount / 7) * 100);
+          return `
+            <tr class="hover:bg-cream-50/60 dark:hover:bg-darkbg/40 transition-colors">
+              <td class="py-3.5 pr-4">
+                <p class="font-medium text-sm">${escapeHtml(h.title)}</p>
+                <span class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">${escapeHtml(h.category || 'Umum')}</span>
+              </td>
+              ${days.map((isDone, i) => `
+                <td class="py-3.5 text-center">
+                  <button onclick="toggleHabitDay('${escapeHtml(h.id)}', ${i})" aria-label="Tandai ${DAY_LABELS[i]}" class="w-8 h-8 rounded-lg mx-auto flex items-center justify-center border text-xs font-bold transition-all ${
+                    isDone
+                      ? 'bg-sage-500 border-sage-500 text-white shadow-sm'
+                      : i === todayIdx
+                        ? 'border-terra-500 text-terra-500 bg-terra-50/50 dark:bg-terra-500/10'
+                        : 'border-cream-200 dark:border-darkborder bg-cream-50 dark:bg-darkbg hover:border-sage-400'
+                  }">${isDone ? '✓' : ''}</button>
+                </td>
+              `).join('')}
+              <td class="py-3.5 text-center">
+                <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                  pct >= 70 ? 'bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100' : 'bg-cream-100 dark:bg-darkbg text-[#5C6661] dark:text-[#A3AEA9]'
+                }">${doneCount}/7 (${pct}%)</span>
+              </td>
+              <td class="py-3.5 text-right">
+                <button onclick="deleteHabit('${escapeHtml(h.id)}')" class="text-xs text-[#5C6661] hover:text-red-500 p-1.5 rounded-lg" title="Hapus kebiasaan">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function openGoalModal() {
+      const defDate = new Date();
+      defDate.setDate(defDate.getDate() + 30);
+      document.getElementById('goal-deadline').value = defDate.toISOString().split('T')[0];
+      document.getElementById('goal-modal').classList.remove('hidden');
+    }
+
+    function closeGoalModal() {
+      document.getElementById('goal-modal').classList.add('hidden');
+    }
+
+    function applyGoalTemplate(key) {
+      const tpl = GOAL_TEMPLATES[key];
+      if (!tpl) return;
+      document.getElementById('goal-title').value = tpl.title;
+      document.getElementById('goal-category').value = tpl.category;
+      document.getElementById('goal-milestones').value = tpl.milestones.join('\n');
+      document.getElementById('goal-microhabit').value = tpl.microHabit;
+      showToast('Template Smart Breakdown diterapkan!', '✨');
+    }
+
+    function saveNewGoal(event) {
+      event.preventDefault();
+      const title = document.getElementById('goal-title').value.trim();
+      const category = document.getElementById('goal-category').value;
+      const deadline = document.getElementById('goal-deadline').value;
+      const rawMilestones = document.getElementById('goal-milestones').value.split('\n').map(s => s.trim()).filter(Boolean);
+      const microHabit = document.getElementById('goal-microhabit').value.trim();
+
+      if (!title || rawMilestones.length === 0) return;
+
+      appState.goals.unshift({
+        id: 'goal_' + Date.now(),
+        title,
+        category,
+        deadline,
+        milestones: rawMilestones.map(text => ({ text, done: false }))
+      });
+
+      if (microHabit) {
+        const exists = appState.habits.some(h => h.title.toLowerCase() === microHabit.toLowerCase());
+        if (!exists) {
+          appState.habits.push({
+            id: 'hab_' + Date.now(),
+            title: microHabit,
+            category,
+            days: [false, false, false, false, false, false, false]
+          });
+        }
+      }
+
+      addXP(25);
+      saveState();
+      closeGoalModal();
+      event.target.reset();
+      renderAll();
+      showToast('Target baru ditambahkan (+25 XP)!', '🎯');
+    }
+
+    function toggleMilestone(goalId, idx) {
+      const goal = appState.goals.find(g => g.id === goalId);
+      if (!goal || !goal.milestones[idx]) return;
+      goal.milestones[idx].done = !goal.milestones[idx].done;
+      if (goal.milestones[idx].done) {
+        addXP(15);
+        showToast('Tahapan selesai (+15 XP)!', '🎉');
+      } else {
+        saveState();
+      }
+      renderDashboard();
+      renderGoalsAndHabits();
+    }
+
+    function deleteGoal(goalId) {
+      appState.goals = appState.goals.filter(g => g.id !== goalId);
+      saveState();
+      renderDashboard();
+      renderGoalsAndHabits();
+      showToast('Target berhasil dihapus', '🗑️');
+    }
+
+    function addQuickHabit(event) {
+      event.preventDefault();
+      const inp = document.getElementById('quick-habit-input');
+      const title = inp.value.trim();
+      if (!title) return;
+
+      appState.habits.push({
+        id: 'hab_' + Date.now(),
+        title,
+        category: 'Rutinitas',
+        days: [false, false, false, false, false, false, false]
+      });
+      inp.value = '';
+      addXP(10);
+      saveState();
+      renderDashboard();
+      renderGoalsAndHabits();
+      showToast('Kebiasaan baru ditambahkan (+10 XP)!', '🌱');
+    }
+
+    function toggleHabitDay(habitId, dayIdx) {
+      const h = appState.habits.find(x => x.id === habitId);
+      if (!h) return;
+      if (!Array.isArray(h.days) || h.days.length !== 7) {
+        h.days = [false, false, false, false, false, false, false];
+      }
+      h.days[dayIdx] = !h.days[dayIdx];
+      if (h.days[dayIdx]) {
+        addXP(10);
+        showToast(`Mantap! "${h.title}" selesai (+10 XP)`, '🔥');
+      } else {
+        saveState();
+      }
+      renderDashboard();
+      renderGoalsAndHabits();
+    }
+
+    function deleteHabit(habitId) {
+      appState.habits = appState.habits.filter(x => x.id !== habitId);
+      saveState();
+      renderDashboard();
+      renderGoalsAndHabits();
+      showToast('Kebiasaan dihapus', '🗑️');
+    }
+
+    // =========================================================================
+    // 5. MICRO-LEARNING INTERAKTIF
+    // =========================================================================
+    function renderLearning() {
+      const cats = ['Semua', ...new Set(LEARNING_MODULES.map(m => m.category))];
+      document.getElementById('learning-filters').innerHTML = cats.map(cat => `
+        <button onclick="setLearningFilter('${cat}')" class="px-4 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+          learningFilter === cat
+            ? 'bg-sage-500 text-white border-sage-500'
+            : 'bg-white dark:bg-darkcard border-cream-200 dark:border-darkborder text-[#5C6661] dark:text-[#A3AEA9] hover:border-sage-400'
+        }">${cat}</button>
+      `).join('');
+
+      const list = learningFilter === 'Semua'
+        ? LEARNING_MODULES
+        : LEARNING_MODULES.filter(m => m.category === learningFilter);
+
+      document.getElementById('learning-grid').innerHTML = list.map(m => {
+        const isDone = appState.completedModules.includes(m.id);
+        return `
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-5 hover:border-sage-400 transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-2xl">${m.icon}</span>
+                <div class="flex items-center gap-1.5">
+                  ${isDone ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100">✓ Selesai</span>' : ''}
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cream-100 dark:bg-darkbg text-[#5C6661] dark:text-[#A3AEA9]">${m.duration}</span>
+                </div>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-terra-500">${m.category}</span>
+              <h3 class="font-serif text-lg font-semibold leading-snug mt-1 mb-2">${escapeHtml(m.title)}</h3>
+              <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] leading-relaxed">${escapeHtml(m.summary)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-cream-100 dark:border-darkborder">
+              <span class="text-xs font-semibold text-sage-600 dark:text-sage-100">+${m.xp} XP</span>
+              <button onclick="openLearningModal('${m.id}')" class="px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
+                isDone ? 'bg-cream-100 dark:bg-darkbg hover:bg-cream-200' : 'bg-sage-500 hover:bg-sage-600 text-white'
+              }">${isDone ? 'Ulas Kembali' : 'Mulai Modul →'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setLearningFilter(cat) {
+      learningFilter = cat;
+      renderLearning();
+    }
+
+    function openLearningModal(moduleId) {
+      activeModuleId = moduleId;
+      activeModuleStep = 0;
+      selectedQuizOption = null;
+      document.getElementById('learning-modal').classList.remove('hidden');
+      renderLearningStep();
+    }
+
+    function closeLearningModal() {
+      document.getElementById('learning-modal').classList.add('hidden');
+    }
+
+    function renderLearningStep() {
+      const m = LEARNING_MODULES.find(x => x.id === activeModuleId);
+      if (!m) return;
+
+      document.getElementById('lm-category').textContent = `${m.icon} ${m.category} • ${m.duration}`;
+      document.getElementById('lm-step-bars').innerHTML = [0, 1, 2, 3].map(i => `
+        <div class="flex-1 h-1.5 rounded-full transition-all ${i <= activeModuleStep ? 'bg-sage-500' : 'bg-cream-200 dark:bg-darkborder'}"></div>
+      `).join('');
+
+      const container = document.getElementById('lm-content');
+      if (activeModuleStep === 0) {
+        container.innerHTML = `
+          <span class="text-xs font-semibold uppercase tracking-wider text-terra-500">Langkah 1 dari 4 • Konsep Inti</span>
+          <h3 class="font-serif text-2xl font-semibold mt-1 mb-4">${escapeHtml(m.title)}</h3>
+          <p class="text-sm text-[#3A433E] dark:text-[#D1DBD6] leading-relaxed mb-5">${escapeHtml(m.concept)}</p>
+          <div class="p-4 rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder space-y-2.5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-sage-600 dark:text-sage-100">Poin Kunci</p>
+            <ul class="space-y-2 text-sm">
+              ${m.keyPoints.map(pt => `<li class="flex items-start gap-2"><span class="text-sage-500 font-bold">•</span><span>${escapeHtml(pt)}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      } else if (activeModuleStep === 1) {
+        container.innerHTML = `
+          <span class="text-xs font-semibold uppercase tracking-wider text-terra-500">Langkah 2 dari 4 • Studi Kasus</span>
+          <h3 class="font-serif text-2xl font-semibold mt-1 mb-4">${escapeHtml(m.exampleTitle)}</h3>
+          <div class="p-6 rounded-2xl bg-sage-50 dark:bg-sage-700/20 border border-sage-100 dark:border-sage-700/50">
+            <p class="font-serif italic text-base leading-relaxed text-[#2C3632] dark:text-[#D5E7E0]">"${escapeHtml(m.exampleText)}"</p>
+          </div>
+          <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] mt-4">💡 Renungkan sejenak: situasi serupa apa yang paling sering kamu hadapi dalam seminggu terakhir?</p>
+        `;
+      } else if (activeModuleStep === 2) {
+        container.innerHTML = `
+          <span class="text-xs font-semibold uppercase tracking-wider text-terra-500">Langkah 3 dari 4 • Kuis Skenario</span>
+          <h3 class="font-serif text-xl font-semibold mt-1 mb-4 leading-snug">${escapeHtml(m.quiz.question)}</h3>
+          <div class="space-y-3">
+            ${m.quiz.options.map((opt, idx) => {
+              const isPicked = selectedQuizOption === idx;
+              let cls = 'border-cream-200 dark:border-darkborder bg-cream-50/50 dark:bg-darkbg hover:border-sage-400';
+              if (isPicked) {
+                cls = opt.correct
+                  ? 'border-sage-500 bg-sage-50 dark:bg-sage-700/30'
+                  : 'border-terra-500 bg-terra-50 dark:bg-terra-500/20';
+              }
+              return `
+                <button onclick="selectQuizAnswer(${idx})" class="w-full text-left p-4 rounded-xl border transition-all text-sm ${cls}">
+                  <p class="font-medium">${escapeHtml(opt.text)}</p>
+                  ${isPicked ? `<p class="text-xs mt-2 ${opt.correct ? 'text-sage-700 dark:text-sage-100' : 'text-terra-600 dark:text-terra-100'} font-medium">${opt.correct ? '✅ ' : '💡 '}${escapeHtml(opt.feedback)}</p>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const habitExists = appState.habits.some(h => h.title.toLowerCase() === m.actionHabit.toLowerCase());
+        container.innerHTML = `
+          <span class="text-xs font-semibold uppercase tracking-wider text-terra-500">Langkah 4 dari 4 • Aksi Nyata</span>
+          <h3 class="font-serif text-2xl font-semibold mt-1 mb-3">Siap Menerapkan Pelajaran Ini?</h3>
+          <p class="text-sm text-[#5C6661] dark:text-[#A3AEA9] mb-5 leading-relaxed">${escapeHtml(m.actionSummary)}</p>
+          <div class="p-5 rounded-2xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-600 dark:text-sage-100">Usulan Kebiasaan Mikro</p>
+              <p class="font-serif text-lg font-semibold mt-0.5">${escapeHtml(m.actionHabit)}</p>
+            </div>
+            <button onclick="addModuleHabit('${m.id}')" ${habitExists ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs font-semibold shrink-0 transition-colors ${
+              habitExists ? 'bg-sage-100 dark:bg-sage-700/40 text-sage-700 dark:text-sage-100 cursor-default' : 'bg-terra-500 hover:bg-terra-600 text-white shadow-sm'
+            }">${habitExists ? '✓ Sudah di Habit Tracker' : '+ Jadikan Kebiasaan'}</button>
+          </div>
+        `;
+      }
+
+      document.getElementById('lm-prev-btn').disabled = activeModuleStep === 0;
+      const nextBtn = document.getElementById('lm-next-btn');
+      nextBtn.textContent = activeModuleStep === 3
+        ? (appState.completedModules.includes(m.id) ? 'Tutup Modul' : `Selesai (+${m.xp} XP) ✓`)
+        : 'Lanjut →';
+    }
+
+    function selectQuizAnswer(idx) {
+      selectedQuizOption = idx;
+      renderLearningStep();
+    }
+
+    function prevLearningStep() {
+      if (activeModuleStep > 0) {
+        activeModuleStep--;
+        renderLearningStep();
+      }
+    }
+
+    function nextLearningStep() {
+      const m = LEARNING_MODULES.find(x => x.id === activeModuleId);
+      if (!m) return;
+      if (activeModuleStep < 3) {
+        activeModuleStep++;
+        renderLearningStep();
+      } else {
+        completeLearningModule(m);
+      }
+    }
+
+    function addModuleHabit(moduleId) {
+      const m = LEARNING_MODULES.find(x => x.id === moduleId);
+      if (!m) return;
+      const exists = appState.habits.some(h => h.title.toLowerCase() === m.actionHabit.toLowerCase());
+      if (!exists) {
+        appState.habits.push({
+          id: 'hab_' + Date.now(),
+          title: m.actionHabit,
+          category: m.category,
+          days: [false, false, false, false, false, false, false]
+        });
+        saveState();
+        renderDashboard();
+        renderGoalsAndHabits();
+        showToast('Berhasil ditambahkan ke Habit Tracker!', '🌱');
+      }
+      renderLearningStep();
+    }
+
+    function completeLearningModule(m) {
+      if (!appState.completedModules.includes(m.id)) {
+        appState.completedModules.push(m.id);
+        addXP(m.xp);
+        showToast(`Modul selesai! Kamu dapat +${m.xp} XP`, '🎓');
+      }
+      closeLearningModal();
+      renderDashboard();
+      renderLearning();
+    }
+
+    // =========================================================================
+    // 6. JURNAL & REFLEKSI CERDAS
+    // =========================================================================
+    function renderJournalFormControls() {
+      document.getElementById('mood-selector').innerHTML = MOODS.map(mood => {
+        const active = selectedMood === mood.id;
+        return `
+          <button type="button" onclick="selectMood('${mood.id}')" class="flex flex-col items-center gap-1 p-2.5 rounded-xl border transition-all ${
+            active
+              ? 'bg-sage-50 dark:bg-sage-700/30 border-sage-500 ring-1 ring-sage-500'
+              : 'bg-cream-50/50 dark:bg-darkbg border-cream-200 dark:border-darkborder hover:border-sage-400'
+          }">
+            <span class="text-xl sm:text-2xl">${mood.emoji}</span>
+            <span class="text-[10px] font-semibold leading-tight text-center">${mood.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('context-tags').innerHTML = CONTEXT_TAGS.map(tag => {
+        const active = selectedTags.includes(tag);
+        return `
+          <button type="button" onclick="toggleContextTag('${tag}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+            active
+              ? 'bg-terra-500 text-white border-terra-500'
+              : 'bg-cream-50 dark:bg-darkbg border-cream-200 dark:border-darkborder text-[#5C6661] dark:text-[#A3AEA9]'
+          }">${tag}</button>
+        `;
+      }).join('');
+
+      document.getElementById('journal-mode-selector').innerHTML = JOURNAL_MODES.map(mode => {
+        const active = selectedJournalMode === mode.id;
+        return `
+          <button type="button" onclick="selectJournalMode('${mode.id}')" class="p-2.5 rounded-xl border text-left transition-all ${
+            active
+              ? 'bg-sage-50 dark:bg-sage-700/30 border-sage-500'
+              : 'bg-cream-50/50 dark:bg-darkbg border-cream-200 dark:border-darkborder'
+          }">
+            <span class="block text-xs font-semibold">${mode.label}</span>
+            <span class="block text-[10px] text-[#5C6661] dark:text-[#A3AEA9]">${mode.desc}</span>
+          </button>
+        `;
+      }).join('');
+
+      renderAdaptivePrompts();
+    }
+
+    function selectMood(moodId) {
+      selectedMood = moodId;
+      renderJournalFormControls();
+    }
+
+    function updateEnergyLabel(val) {
+      document.getElementById('energy-label').textContent = `${val} / 5`;
+    }
+
+    function toggleContextTag(tag) {
+      if (selectedTags.includes(tag)) {
+        if (selectedTags.length > 1) selectedTags = selectedTags.filter(t => t !== tag);
+      } else {
+        selectedTags.push(tag);
+      }
+      renderJournalFormControls();
+    }
+
+    function selectJournalMode(modeId) {
+      selectedJournalMode = modeId;
+      renderJournalFormControls();
+    }
+
+    function getActivePromptsList() {
+      const m = MOODS.find(x => x.id === selectedMood) || MOODS[1];
+      const bucket = m.score >= 4 ? 'high' : m.score === 3 ? 'mid' : 'low';
+      return ADAPTIVE_PROMPTS[selectedJournalMode][bucket];
+    }
+
+    function renderAdaptivePrompts() {
+      const prompts = getActivePromptsList();
+      document.getElementById('adaptive-prompts-container').innerHTML = prompts.map((p, idx) => `
+        <div>
+          <label class="block text-xs font-semibold text-[#2C3632] dark:text-[#D5E7E0] mb-1.5">${idx + 1}. ${escapeHtml(p)}</label>
+          <textarea data-prompt="${escapeHtml(p)}" rows="2" required placeholder="Tuliskan dengan jujur dan santai..." class="journal-answer-input w-full px-3.5 py-2.5 text-sm rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder focus:outline-none focus:ring-2 focus:ring-sage-500"></textarea>
+        </div>
+      `).join('');
+    }
+
+    function generateSmartInsight(mood, energy, tags, textAll) {
+      const lowText = textAll.toLowerCase();
+      if (mood === 'Cemas' || mood === 'Lelah') {
+        if (lowText.includes('tidur') || lowText.includes('lelah') || energy <= 2) {
+          return `Energi kamu sedang rendah (${energy}/5) pada konteks ${tags.join(', ')}. Prioritaskan pemulihan fisik malam ini dan kurangi beban non-esensial besok.`;
+        }
+        return `Perasaan "${mood}" adalah sinyal alami untuk melambat sejenak. Coba teknik Reframing di tab Micro-Learning atau pisahkan mana hal yang benar-benar bisa kamu kendalikan hari ini.`;
+      }
+      if (mood === 'Sangat Baik' || mood === 'Tenang') {
+        return `Suasana hati "${mood}" dengan energi ${energy}/5 adalah momentum ideal! Catat pola dari tag ${tags.join(', ')} agar kamu bisa mereplikasinya di hari-hari sibuk berikutnya.`;
+      }
+      return `Hari yang netral juga penting untuk menjaga kestabilan ritme. Dengan energi ${energy}/5, satu kebiasaan mikro kecil sudah cukup untuk menjaga progresmu tetap berjalan.`;
+    }
+
+    function saveJournalEntry(event) {
+      event.preventDefault();
+      const energy = Number(document.getElementById('energy-slider').value);
+      const inputs = Array.from(document.querySelectorAll('.journal-answer-input'));
+      const answers = inputs.map(el => ({
+        prompt: el.dataset.prompt || 'Refleksi',
+        text: el.value.trim()
+      })).filter(a => a.text);
+
+      if (answers.length === 0) return;
+
+      const combinedText = answers.map(a => a.text).join(' ');
+      const insight = generateSmartInsight(selectedMood, energy, selectedTags, combinedText);
+
+      appState.journals.unshift({
+        id: 'jrn_' + Date.now(),
+        date: new Date().toISOString(),
+        mood: selectedMood,
+        energy,
+        mode: selectedJournalMode,
+        tags: [...selectedTags],
+        answers,
+        insight
+      });
+
+      document.getElementById('latest-insight-text').textContent = insight;
+      document.getElementById('latest-insight-box').classList.remove('hidden');
+
+      addXP(20);
+      saveState();
+      inputs.forEach(el => { el.value = ''; });
+      renderDashboard();
+      renderJournalAnalytics();
+      renderJournalHistory();
+      showToast('Jurnal tersimpan & Smart Insight siap (+20 XP)!', '✍️');
+    }
+
+    function renderJournalAnalytics() {
+      const chartEl = document.getElementById('mood-chart-container');
+      const last7 = [...appState.journals].slice(0, 7).reverse();
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? '#2C3632' : '#EAE5DC';
+      const labelColor = isDark ? '#A3AEA9' : '#5C6661';
+
+      if (last7.length === 0) {
+        chartEl.innerHTML = `<div class="h-full flex items-center justify-center text-xs text-[#5C6661] dark:text-[#A3AEA9]">Belum ada data mood untuk ditampilkan.</div>`;
+      } else {
+        const w = 360, h = 150, padX = 28, padY = 20;
+        const innerW = w - padX * 2;
+        const innerH = h - padY * 2;
+
+        const pts = last7.map((j, i) => {
+          const m = MOODS.find(x => x.id === j.mood) || MOODS[2];
+          const x = last7.length === 1 ? w / 2 : padX + (i / (last7.length - 1)) * innerW;
+          const y = padY + ((5 - m.score) / 4) * innerH;
+          return { x, y, m, date: new Date(j.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) };
+        });
+
+        const polyline = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const areaPath = pts.length > 1
+          ? `M ${pts[0].x},${padY + innerH} L ${pts.map(p => `${p.x},${p.y}`).join(' L ')} L ${pts[pts.length - 1].x},${padY + innerH} Z`
+          : '';
+
+        chartEl.innerHTML = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible">
+            ${[1, 2, 3, 4, 5].map(score => {
+              const gy = padY + ((5 - score) / 4) * innerH;
+              return `<line x1="${padX}" y1="${gy}" x2="${w - padX}" y2="${gy}" stroke="${gridColor}" stroke-dasharray="3 3" stroke-width="1" />`;
+            }).join('')}
+            ${areaPath ? `<path d="${areaPath}" fill="#3B6E5C" fill-opacity="0.12" />` : ''}
+            ${pts.length > 1 ? `<polyline fill="none" stroke="#3B6E5C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyline}" />` : ''}
+            ${pts.map(p => `
+              <g>
+                <circle cx="${p.x}" cy="${p.y}" r="5" fill="${p.m.color}" stroke="${isDark ? '#1D2421' : '#FFFFFF'}" stroke-width="2" />
+                <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11">${p.m.emoji}</text>
+                <text x="${p.x}" y="${h - 2}" text-anchor="middle" font-size="9" fill="${labelColor}">${p.date}</text>
+              </g>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      // Distribusi Mood
+      const total = appState.journals.length;
+      document.getElementById('mood-distribution').innerHTML = MOODS.map(mood => {
+        const count = appState.journals.filter(j => j.mood === mood.id).length;
+        const pct = total ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-medium">${mood.emoji} ${mood.label}</span>
+              <span class="text-[#5C6661] dark:text-[#A3AEA9]">${count} (${pct}%)</span>
+            </div>
+            <div class="w-full h-1.5 bg-cream-100 dark:bg-darkbg rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background-color:${mood.color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Tag Dominan
+      const tagMap = {};
+      appState.journals.forEach(j => (j.tags || []).forEach(t => { tagMap[t] = (tagMap[t] || 0) + 1; }));
+      const sortedTags = Object.entries(tagMap).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      document.getElementById('dominant-tags').innerHTML = sortedTags.length
+        ? sortedTags.map(([tag, c]) => `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cream-100 dark:bg-darkbg border border-cream-200 dark:border-darkborder">${escapeHtml(tag)} <span class="text-sage-600 dark:text-sage-100">×${c}</span></span>`).join('')
+        : `<span class="text-xs text-[#5C6661] dark:text-[#A3AEA9]">Belum ada tag</span>`;
+    }
+
+    function renderJournalHistory() {
+      const q = (document.getElementById('journal-search').value || '').toLowerCase().trim();
+      const mf = document.getElementById('journal-mood-filter').value;
+      const filtered = appState.journals.filter(j => {
+        if (mf !== 'all' && j.mood !== mf) return false;
+        if (!q) return true;
+        const hay = `${j.mood} ${j.mode} ${(j.tags || []).join(' ')} ${(j.answers || []).map(a => a.text).join(' ')} ${j.insight || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      const el = document.getElementById('journal-history-list');
+      if (filtered.length === 0) {
+        el.innerHTML = `<div class="md:col-span-2 py-8 text-center text-sm text-[#5C6661] dark:text-[#A3AEA9]">Tidak ada entri jurnal yang cocok.</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(j => {
+        const m = MOODS.find(x => x.id === j.mood) || MOODS[2];
+        const preview = j.answers && j.answers[0] ? j.answers[0].text : '';
+        return `
+          <div class="p-5 rounded-2xl border border-cream-200 dark:border-darkborder bg-cream-50/50 dark:bg-darkbg flex flex-col justify-between space-y-3 hover:border-sage-400 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">${m.emoji}</span>
+                  <span class="text-xs font-semibold">${escapeHtml(j.mood)}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder">Energi ${j.energy}/5</span>
+                </div>
+                <span class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">${escapeHtml(formatDateID(j.date))}</span>
+              </div>
+              <p class="text-xs text-[#3A433E] dark:text-[#D1DBD6] leading-relaxed line-clamp-3">${escapeHtml(preview)}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-cream-200/70 dark:border-darkborder">
+              <div class="flex flex-wrap gap-1">
+                ${(j.tags || []).slice(0, 3).map(t => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-sage-50 dark:bg-sage-700/30 text-sage-600 dark:text-sage-100">${escapeHtml(t)}</span>`).join('')}
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openJournalDetail('${escapeHtml(j.id)}')" class="text-xs font-semibold text-sage-600 dark:text-sage-100 hover:underline">Baca →</button>
+                <button onclick="deleteJournalEntry('${escapeHtml(j.id)}')" class="text-xs text-[#5C6661] hover:text-red-500">✕</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openJournalDetail(id) {
+      const j = appState.journals.find(x => x.id === id);
+      if (!j) return;
+      const m = MOODS.find(x => x.id === j.mood) || MOODS[2];
+      document.getElementById('jd-meta').innerHTML = `
+        <span class="text-2xl">${m.emoji}</span>
+        <div>
+          <p class="text-sm font-semibold">${escapeHtml(j.mood)} • Energi ${j.energy}/5</p>
+          <p class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">${escapeHtml(formatDateID(j.date))} • Mode ${escapeHtml(j.mode || 'Harian')}</p>
+        </div>
+      `;
+      document.getElementById('jd-body').innerHTML = `
+        <div class="flex flex-wrap gap-1.5">
+          ${(j.tags || []).map(t => `<span class="text-xs px-2.5 py-0.5 rounded-full bg-cream-100 dark:bg-darkbg font-medium">#${escapeHtml(t)}</span>`).join('')}
+        </div>
+        <div class="space-y-4">
+          ${(j.answers || []).map(a => `
+            <div class="p-3.5 rounded-xl bg-cream-50 dark:bg-darkbg border border-cream-200 dark:border-darkborder">
+              <p class="text-xs font-semibold text-sage-700 dark:text-sage-100 mb-1">${escapeHtml(a.prompt)}</p>
+              <p class="text-sm leading-relaxed">${escapeHtml(a.text)}</p>
+            </div>
+          `).join('')}
+        </div>
+        ${j.insight ? `
+          <div class="p-4 rounded-xl bg-sage-50 dark:bg-sage-700/20 border border-sage-200 dark:border-sage-700/50">
+            <p class="text-xs font-semibold text-sage-700 dark:text-sage-100 mb-1">✨ Smart Insight</p>
+            <p class="text-sm leading-relaxed">${escapeHtml(j.insight)}</p>
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('journal-detail-modal').classList.remove('hidden');
+    }
+
+    function closeJournalDetail() {
+      document.getElementById('journal-detail-modal').classList.add('hidden');
+    }
+
+    function deleteJournalEntry(id) {
+      appState.journals = appState.journals.filter(x => x.id !== id);
+      saveState();
+      renderDashboard();
+      renderJournalAnalytics();
+      renderJournalHistory();
+      showToast('Entri jurnal dihapus', '🗑️');
+    }
+
+    // =========================================================================
+    // 7. AI OVERVIEW (GEMINI SYNC)
+    // =========================================================================
+    function generateGeminiPrompt() {
+      const focusEl = document.getElementById('prompt-focus');
+      const rangeEl = document.getElementById('prompt-range');
+      const styleEl = document.getElementById('prompt-style');
+      const noteEl = document.getElementById('prompt-note');
+      const outEl = document.getElementById('generated-prompt-box');
+      if (!focusEl || !outEl) return;
+
+      const focus = focusEl.value;
+      const range = rangeEl.value;
+      const style = styleEl.value;
+      const note = noteEl.value.trim();
+
+      const nowMs = Date.now();
+      const filteredJournals = appState.journals.filter(j => {
+        if (range === 'all') return true;
+        const diffDays = (nowMs - new Date(j.date).getTime()) / (1000 * 60 * 60 * 24);
+        return diffDays <= Number(range);
+      });
+
+      const snapshot = {
+        tanggalAnalisis: new Date().toISOString().split('T')[0],
+        xp: appState.xp,
+        targetAktif: appState.goals.map(g => ({
+          judul: g.title,
+          kategori: g.category,
+          tenggat: g.deadline,
+          progresPersen: calculateGoalProgress(g),
+          selesai: g.milestones.filter(m => m.done).map(m => m.text),
+          belum: g.milestones.filter(m => !m.done).map(m => m.text)
+        })),
+        kebiasaanMingguan: appState.habits.map(h => ({
+          judul: h.title,
+          kategori: h.category,
+          selesaiHariIniDari7: (h.days || []).filter(Boolean).length
+        })),
+        modulMicroLearningSelesai: appState.completedModules.map(id => {
+          const m = LEARNING_MODULES.find(x => x.id === id);
+          return m ? m.title : id;
+        }),
+        ringkasanJurnal: filteredJournals.slice(0, 12).map(j => ({
+          tanggal: j.date.split('T')[0],
+          mood: j.mood,
+          energi: j.energy,
+          mode: j.mode,
+          tag: j.tags,
+          catatan: (j.answers || []).map(a => a.text).join(' | ').slice(0, 220)
+        }))
+      };
+
+      const schemaTemplate = {
+        headline: 'Judul evaluasi utama yang ringkas dan bermakna',
+        summary: 'Ringkasan analisis 2-3 kalimat sesuai gaya mentor',
+        growthScore: 78,
+        mantra: 'Satu kalimat pengingat atau mantra minggu ini',
+        dimensions: {
+          kebiasaan: 75,
+          target: 70,
+          belajar: 80,
+          emosi: 72,
+          fokus: 74
+        },
+        highlights: ['Pencapaian positif 1', 'Pencapaian positif 2'],
+        blindSpots: ['Pola atau area yang perlu diwaspadai 1', 'Area 2'],
+        actionPlan: [
+          { title: 'Langkah prioritas spesifik 1', priority: 'Tinggi', detail: 'Penjelasan singkat eksekusi' },
+          { title: 'Langkah prioritas spesifik 2', priority: 'Sedang', detail: 'Penjelasan singkat eksekusi' }
+        ],
+        recommendedHabits: [
+          { title: 'Nama kebiasaan mikro konkret', reason: 'Alasan singkat berdasarkan data' }
+        ]
+      };
+
+      const promptText = [
+        `Bertindaklah sebagai mentor pengembangan diri dengan gaya bahasa ${style} (Bahasa Indonesia).`,
+        `Fokus analisis: ${focus}.`,
+        note ? `Konteks tambahan dari saya: ${note}` : '',
+        '',
+        'Berikut adalah data aktual saya dari aplikasi Tumbuh:',
+        JSON.stringify(snapshot, null, 2),
+        '',
+        'TUGAS:',
+        'Analisis data di atas secara jujur, tajam, dan terstruktur. Setelah itu, berikan output HANYA dalam format JSON valid yang dibungkus blok kode json (tanpa komentar di dalam JSON) dengan skema persis berikut:',
+        `${MD_FENCE}json`,
+        JSON.stringify(schemaTemplate, null, 2),
+        MD_FENCE
+      ].filter(line => line !== '').join('\n');
+
+      outEl.value = promptText;
+      document.getElementById('prompt-char-count').textContent = `${promptText.length.toLocaleString('id-ID')} karakter`;
+    }
+
+    function copyGeminiPrompt() {
+      const box = document.getElementById('generated-prompt-box');
+      if (!box || !box.value) return;
+      if (copyTextFallback(box.value)) {
+        showToast('Prompt disalin! Tempel ke Gemini sekarang.', '📋');
+      } else {
+        box.select();
+        showToast('Teks disorot — tekan Ctrl+C / Salin manual.', '📋');
+      }
+    }
+
+    function clearGeminiInput() {
+      document.getElementById('gemini-output-input').value = '';
+      document.getElementById('gemini-parse-error').classList.add('hidden');
+    }
+
+    function fillSampleGeminiOutput() {
+      const sample = {
+        headline: 'Fondasi Pagi Mulai Kuat, Saatnya Melindungi Energi Sore',
+        summary: 'Kamu sudah membangun kesadaran refleksi yang baik dan mulai konsisten di ritual pagi. Tantangan utamanya terlihat pada penurunan energi akibat aktivitas padat di siang hingga sore hari.',
+        growthScore: 76,
+        mantra: 'Istirahat terencana adalah bagian dari produktivitas, bukan tanda menyerah.',
+        dimensions: {
+          kebiasaan: 74,
+          target: 68,
+          belajar: 82,
+          emosi: 75,
+          fokus: 78
+        },
+        highlights: [
+          'Berhasil menahan diri dari distraksi media sosial saat bangun pagi.',
+          'Sudah menyelesaikan modul Aturan 2 Menit dan mempraktikkannya pada kebiasaan air putih.',
+          'Mampu mengenali sinyal kelelahan lewat jurnal harian secara jujur.'
+        ],
+        blindSpots: [
+          'Belum adanya jadwal jeda mikro di antara sesi rapat siang hari.',
+          'Target membaca dan kebugaran masih butuh penjadwalan hari yang lebih pasti.'
+        ],
+        actionPlan: [
+          { title: 'Pasang jeda napas 5 menit antar rapat padat', priority: 'Tinggi', detail: 'Berdiri, peregangan singkat, dan minum air sebelum membuka agenda berikutnya.' },
+          { title: 'Kunci 2 hari khusus jalan santai minggu ini', priority: 'Sedang', detail: 'Pilih hari dengan jadwal paling ringan agar konsistensi mudah dijaga.' },
+          { title: 'Selesaikan modul Micro-Learning Deep Work', priority: 'Sedang', detail: 'Pelajari blok fokus 25 menit untuk mengurangi rasa penuh di kepala.' }
+        ],
+        recommendedHabits: [
+          { title: 'Jeda tanpa layar 5 menit pukul 15.00', reason: 'Mengatasi penurunan energi sore hari.' },
+          { title: 'Tulis 1 prioritas utama sebelum tidur', reason: 'Mengurangi beban pikiran dan memperjelas fokus pagi.' }
+        ]
+      };
+
+      document.getElementById('gemini-output-input').value =
+        `Berikut evaluasi perkembangan dirimu dari data Tumbuh:\n\n${MD_FENCE}json\n${JSON.stringify(sample, null, 2)}\n${MD_FENCE}\n\nTerus melangkah pelan tapi pasti!`;
+      document.getElementById('gemini-parse-error').classList.add('hidden');
+      showToast('Contoh output dimuat — klik Proses!', '✨');
+    }
+
+    function extractJsonFromText(raw) {
+      const fencedRegex = new RegExp(`${MD_FENCE}(?:json)?\\s*([\\s\\S]*?)${MD_FENCE}`, 'i');
+      const fencedMatch = raw.match(fencedRegex);
+      if (fencedMatch && fencedMatch[1]) {
+        return fencedMatch[1].trim();
+      }
+      const firstBrace = raw.indexOf('{');
+      const lastBrace = raw.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        return raw.slice(firstBrace, lastBrace + 1).trim();
+      }
+      return raw.trim();
+    }
+
+    function clampScore(n, fallback = 65) {
+      const num = Number(n);
+      if (Number.isNaN(num)) return fallback;
+      return Math.max(0, Math.min(100, Math.round(num)));
+    }
+
+    function processGeminiOutput() {
+      const raw = document.getElementById('gemini-output-input').value.trim();
+      const errBox = document.getElementById('gemini-parse-error');
+      errBox.classList.add('hidden');
+
+      if (!raw) {
+        errBox.textContent = 'Tempel jawaban JSON dari Gemini terlebih dahulu, atau klik "Isi Contoh Output" untuk mencoba.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        const jsonCandidate = extractJsonFromText(raw);
+        const parsed = JSON.parse(jsonCandidate);
+
+        const dims = parsed.dimensions || {};
+        const entry = {
+          id: 'ov_' + Date.now(),
+          createdAt: new Date().toISOString(),
+          headline: String(parsed.headline || 'Ringkasan Pertumbuhan Terbaru'),
+          summary: String(parsed.summary || 'Evaluasi otomatis berhasil diproses dari output Gemini.'),
+          growthScore: clampScore(parsed.growthScore, 70),
+          mantra: String(parsed.mantra || 'Langkah kecil setiap hari menciptakan perubahan besar.'),
+          dimensions: {
+            kebiasaan: clampScore(dims.kebiasaan, 70),
+            target: clampScore(dims.target, 70),
+            belajar: clampScore(dims.belajar, 70),
+            emosi: clampScore(dims.emosi, 70),
+            fokus: clampScore(dims.fokus, 70)
+          },
+          highlights: Array.isArray(parsed.highlights) ? parsed.highlights.map(String) : [],
+          blindSpots: Array.isArray(parsed.blindSpots) ? parsed.blindSpots.map(String) : [],
+          actionPlan: Array.isArray(parsed.actionPlan)
+            ? parsed.actionPlan.map(item => typeof item === 'string'
+                ? { title: item, priority: 'Sedang', detail: '', done: false }
+                : { title: String(item.title || 'Langkah aksi'), priority: String(item.priority || 'Sedang'), detail: String(item.detail || ''), done: Boolean(item.done) })
+            : [],
+          recommendedHabits: Array.isArray(parsed.recommendedHabits)
+            ? parsed.recommendedHabits.map(item => typeof item === 'string'
+                ? { title: item, reason: 'Rekomendasi dari analisis Gemini.' }
+                : { title: String(item.title || 'Kebiasaan baru'), reason: String(item.reason || '') })
+            : []
+        };
+
+        appState.aiOverviews.unshift(entry);
+        appState.activeOverviewId = entry.id;
+        addXP(30);
+        saveState();
+        renderAll();
+        showToast('AI Overview berhasil dibuat (+30 XP)!', '✨');
+        document.getElementById('ai-overview-result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        errBox.textContent = `Gagal membaca JSON: ${err.message}. Pastikan kamu menyalin seluruh blok JSON dari jawaban Gemini dengan tanda kurung kurawal yang lengkap.`;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function renderScoreGaugeSVG(score) {
+      const r = 48;
+      const c = 2 * Math.PI * r;
+      const offset = c * (1 - clampScore(score) / 100);
+      return `
+        <div class="relative w-32 h-32 shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+            <circle cx="60" cy="60" r="${r}" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="10" />
+            <circle cx="60" cy="60" r="${r}" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" />
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+            <span class="font-serif text-3xl font-bold leading-none">${clampScore(score)}</span>
+            <span class="text-[10px] uppercase tracking-wider opacity-85 mt-1">Skor</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRadarChartSVG(dims) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridStroke = isDark ? '#2C3632' : '#EAE5DC';
+      const textFill = isDark ? '#D1DBD6' : '#3A433E';
+      const labels = [
+        { key: 'kebiasaan', label: 'Kebiasaan' },
+        { key: 'target', label: 'Target' },
+        { key: 'belajar', label: 'Belajar' },
+        { key: 'emosi', label: 'Emosi' },
+        { key: 'fokus', label: 'Fokus' }
+      ];
+      const cx = 150, cy = 132, maxR = 82;
+
+      const getPoint = (idx, ratio) => {
+        const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / 5;
+        return {
+          x: cx + Math.cos(angle) * maxR * ratio,
+          y: cy + Math.sin(angle) * maxR * ratio
+        };
+      };
+
+      const rings = [0.25, 0.5, 0.75, 1].map(ratio => {
+        const pts = labels.map((_, i) => {
+          const p = getPoint(i, ratio);
+          return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="${gridStroke}" stroke-width="1" />`;
+      }).join('');
+
+      const axes = labels.map((_, i) => {
+        const p = getPoint(i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="${gridStroke}" stroke-width="1" />`;
+      }).join('');
+
+      const valuePts = labels.map((l, i) => {
+        const val = clampScore(dims[l.key], 0) / 100;
+        const p = getPoint(i, val);
+        return { ...p, score: clampScore(dims[l.key], 0) };
+      });
+      const polyPoints = valuePts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+      const labelTags = labels.map((l, i) => {
+        const p = getPoint(i, 1.28);
+        const val = clampScore(dims[l.key], 0);
+        return `<text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="${textFill}">${l.label} (${val})</text>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 300 264" class="w-full max-w-[300px] mx-auto">
+          ${rings}
+          ${axes}
+          <polygon points="${polyPoints}" fill="#3B6E5C" fill-opacity="0.28" stroke="#3B6E5C" stroke-width="2.5" />
+          ${valuePts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#D97757" stroke="${isDark ? '#1D2421' : '#FFFFFF'}" stroke-width="1.5" />`).join('')}
+          ${labelTags}
+        </svg>
+      `;
+    }
+
+    function renderAIOverview() {
+      const container = document.getElementById('ai-overview-result-section');
+      if (!container) return;
+
+      if (appState.aiOverviews.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-darkcard border border-dashed border-cream-200 dark:border-darkborder rounded-2xl p-10 text-center space-y-2">
+            <span class="text-3xl">✨</span>
+            <h3 class="font-serif text-xl font-semibold">Belum Ada AI Overview</h3>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] max-w-md mx-auto">Salin prompt di Langkah 1 ke Gemini, lalu tempel balasannya di Langkah 2. Kamu juga bisa klik <strong>Isi Contoh Output</strong> untuk melihat pratinjau dasbornya.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const active = appState.aiOverviews.find(x => x.id === appState.activeOverviewId) || appState.aiOverviews[0];
+      container.innerHTML = `
+        <!-- Hero Card Growth Score -->
+        <div class="bg-gradient-to-br from-sage-600 to-sage-700 text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-center gap-6">
+          ${renderScoreGaugeSVG(active.growthScore)}
+          <div class="space-y-2 text-center sm:text-left">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">AI Overview • ${escapeHtml(formatDateID(active.createdAt))}</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold leading-tight">${escapeHtml(active.headline)}</h3>
+            <p class="text-sm text-white/90 leading-relaxed">${escapeHtml(active.summary)}</p>
+            <div class="pt-2">
+              <p class="font-serif italic text-xs sm:text-sm text-cream-100 border-l-2 border-terra-500 pl-3 inline-block">"${escapeHtml(active.mantra)}"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radar Chart & Highlights/Blind Spots -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm">
+            <h4 class="font-serif text-lg font-semibold mb-1 text-center">Radar 5 Dimensi Pertumbuhan</h4>
+            <p class="text-xs text-[#5C6661] dark:text-[#A3AEA9] text-center mb-3">Keseimbangan performa berdasarkan data terbaru.</p>
+            ${renderRadarChartSVG(active.dimensions || {})}
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 shadow-sm space-y-3">
+              <h4 class="font-serif text-base font-semibold text-sage-600 dark:text-sage-100">🌟 Sorotan Positif (Highlights)</h4>
+              <ul class="space-y-2.5 text-xs leading-relaxed">
+                ${(active.highlights || []).map(h => `<li class="flex items-start gap-2"><span class="text-sage-500 font-bold">✓</span><span>${escapeHtml(h)}</span></li>`).join('') || '<li class="text-[#5C6661]">-</li>'}
+              </ul>
+            </div>
+            <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-5 shadow-sm space-y-3">
+              <h4 class="font-serif text-base font-semibold text-terra-500">🔍 Titik Buta (Blind Spots)</h4>
+              <ul class="space-y-2.5 text-xs leading-relaxed">
+                ${(active.blindSpots || []).map(b => `<li class="flex items-start gap-2"><span class="text-terra-500 font-bold">!</span><span>${escapeHtml(b)}</span></li>`).join('') || '<li class="text-[#5C6661]">-</li>'}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Plan & Rekomendasi Kebiasaan -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-4">
+            <h4 class="font-serif text-lg font-semibold">🗺️ Rencana Aksi Prioritas</h4>
+            <div class="space-y-3">
+              ${(active.actionPlan || []).map((a, idx) => `
+                <div class="p-3.5 rounded-xl border transition-colors ${a.done ? 'bg-sage-50 dark:bg-sage-700/20 border-sage-200 dark:border-sage-700/50' : 'bg-cream-50/60 dark:bg-darkbg border-cream-200 dark:border-darkborder'}">
+                  <div class="flex items-start justify-between gap-2">
+                    <button onclick="toggleActionPlanItem('${escapeHtml(active.id)}', ${idx})" class="flex items-start gap-2.5 text-left min-w-0">
+                      <span class="w-5 h-5 mt-0.5 rounded border flex items-center justify-center shrink-0 text-[10px] ${a.done ? 'bg-sage-500 border-sage-500 text-white' : 'border-gray-300 dark:border-darkborder'}">${a.done ? '✓' : ''}</span>
+                      <div>
+                        <p class="text-xs font-semibold ${a.done ? 'line-through text-[#5C6661]' : ''}">${escapeHtml(a.title)}</p>
+                        ${a.detail ? `<p class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9] mt-0.5">${escapeHtml(a.detail)}</p>` : ''}
+                      </div>
+                    </button>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${
+                      a.priority === 'Tinggi' ? 'bg-terra-100 text-terra-600 dark:bg-terra-500/20 dark:text-terra-100' : 'bg-cream-200 dark:bg-darkcard text-[#5C6661] dark:text-[#A3AEA9]'
+                    }">${escapeHtml(a.priority)}</span>
+                  </div>
+                  <div class="flex justify-end mt-2">
+                    <button onclick="convertActionToGoal('${escapeHtml(active.id)}', ${idx})" class="text-[11px] font-semibold text-sage-600 dark:text-sage-100 hover:underline">+ Jadikan Target</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-4">
+            <h4 class="font-serif text-lg font-semibold">🌱 Rekomendasi Kebiasaan Mikro</h4>
+            <div class="space-y-3">
+              ${(active.recommendedHabits || []).map((rh, idx) => {
+                const exists = appState.habits.some(h => h.title.toLowerCase() === rh.title.toLowerCase());
+                return `
+                  <div class="p-4 rounded-xl bg-cream-50/60 dark:bg-darkbg border border-cream-200 dark:border-darkborder flex items-center justify-between gap-3">
+                    <div>
+                      <p class="text-sm font-semibold">${escapeHtml(rh.title)}</p>
+                      ${rh.reason ? `<p class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9] mt-0.5">${escapeHtml(rh.reason)}</p>` : ''}
+                    </div>
+                    <button onclick="addRecommendedHabit('${escapeHtml(active.id)}', ${idx})" ${exists ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition-colors ${
+                      exists ? 'bg-sage-100 dark:bg-sage-700/40 text-sage-700 dark:text-sage-100' : 'bg-terra-500 hover:bg-terra-600 text-white'
+                    }">${exists ? '✓ Aktif' : '+ Tambah'}</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- Arsip Riwayat AI Overview -->
+        <div class="bg-white dark:bg-darkcard border border-cream-200 dark:border-darkborder rounded-2xl p-6 shadow-sm space-y-3">
+          <h4 class="font-serif text-base font-semibold">Arsip Riwayat Evaluasi (${appState.aiOverviews.length})</h4>
+          <div class="space-y-2">
+            ${appState.aiOverviews.map(ov => `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${ov.id === active.id ? 'border-sage-500 bg-sage-50/70 dark:bg-sage-700/20' : 'border-cream-200 dark:border-darkborder'}">
+                <button onclick="selectOverviewHistory('${escapeHtml(ov.id)}')" class="flex-1 text-left min-w-0">
+                  <p class="text-xs font-semibold truncate">${escapeHtml(ov.headline)}</p>
+                  <p class="text-[11px] text-[#5C6661] dark:text-[#A3AEA9]">${escapeHtml(formatDateID(ov.createdAt))} • Skor ${ov.growthScore}</p>
+                </button>
+                <button onclick="deleteOverviewHistory('${escapeHtml(ov.id)}')" class="text-xs text-[#5C6661] hover:text-red-500 px-2 py-1" title="Hapus arsip">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleActionPlanItem(ovId, idx) {
+      const ov = appState.aiOverviews.find(x => x.id === ovId);
+      if (!ov || !ov.actionPlan[idx]) return;
+      ov.actionPlan[idx].done = !ov.actionPlan[idx].done;
+      saveState();
+      renderAIOverview();
+    }
+
+    function convertActionToGoal(ovId, idx) {
+      const ov = appState.aiOverviews.find(x => x.id === ovId);
+      if (!ov || !ov.actionPlan[idx]) return;
+      const item = ov.actionPlan[idx];
+      const defDate = new Date();
+      defDate.setDate(defDate.getDate() + 14);
+      appState.goals.unshift({
+        id: 'goal_' + Date.now(),
+        title: item.title,
+        category: 'Mindfulness',
+        deadline: defDate.toISOString().split('T')[0],
+        milestones: [
+          { text: item.detail || 'Mulai langkah pertama hari ini', done: false },
+          { text: 'Evaluasi hasil setelah 7 hari', done: false }
+        ]
+      });
+      saveState();
+      renderDashboard();
+      renderGoalsAndHabits();
+      showToast('Rencana aksi ditambahkan sebagai Target!', '🎯');
+    }
+
+    function addRecommendedHabit(ovId, idx) {
+      const ov = appState.aiOverviews.find(x => x.id === ovId);
+      if (!ov || !ov.recommendedHabits[idx]) return;
+      const rh = ov.recommendedHabits[idx];
+      const exists = appState.habits.some(h => h.title.toLowerCase() === rh.title.toLowerCase());
+      if (!exists) {
+        appState.habits.push({
+          id: 'hab_' + Date.now(),
+          title: rh.title,
+          category: 'AI Sync',
+          days: [false, false, false, false, false, false, false]
+        });
+        saveState();
+        renderAll();
+        showToast('Kebiasaan ditambahkan ke Habit Tracker!', '🌱');
+      }
+    }
+
+    function selectOverviewHistory(id) {
+      appState.activeOverviewId = id;
+      saveState();
+      renderDashboard();
+      renderAIOverview();
+    }
+
+    function deleteOverviewHistory(id) {
+      appState.aiOverviews = appState.aiOverviews.filter(x => x.id !== id);
+      appState.activeOverviewId = appState.aiOverviews[0]?.id || null;
+      saveState();
+      renderAll();
+      showToast('Arsip AI Overview dihapus', '🗑️');
+    }
+
+    // =========================================================================
+    // 8. CLOUD SYNC VIA GITHUB GIST (DATABASE LINTAS PERANGKAT)
+    // =========================================================================
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (!raw) return { token: '', gistId: '', username: '', avatarUrl: '', autoSync: true, lastSyncedAt: null };
+        return Object.assign({ token: '', gistId: '', username: '', avatarUrl: '', autoSync: true, lastSyncedAt: null }, JSON.parse(raw));
+      } catch (e) {
+        return { token: '', gistId: '', username: '', avatarUrl: '', autoSync: true, lastSyncedAt: null };
+      }
+    }
+
+    function saveSyncConfig() {
+      try {
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      } catch (e) {
+        console.error('Gagal menyimpan konfigurasi sync:', e);
+      }
+    }
+
+    function updateSyncStatusUI(status, customLabel = '') {
+      const dotDesktop = document.getElementById('sync-dot-desktop');
+      const labelDesktop = document.getElementById('sync-label-desktop');
+      const dotMobile = document.getElementById('sync-dot-mobile');
+      const labelMobile = document.getElementById('sync-label-mobile');
+      if (!dotDesktop || !dotMobile) return;
+
+      const styles = {
+        local: { dot: 'bg-gray-400', text: customLabel || 'Lokal' },
+        synced: { dot: 'bg-emerald-500', text: customLabel || 'Tersinkron' },
+        syncing: { dot: 'bg-amber-400 animate-pulse', text: customLabel || 'Menyinkronkan...' },
+        error: { dot: 'bg-red-500', text: customLabel || 'Sync Error' }
+      };
+      const s = styles[status] || styles.local;
+
+      dotDesktop.className = `w-2.5 h-2.5 rounded-full shrink-0 ${s.dot}`;
+      labelDesktop.textContent = s.text;
+      dotMobile.className = `w-2 h-2 rounded-full ${s.dot}`;
+      labelMobile.textContent = s.text;
+    }
+
+    function showSyncFeedback(message, isError = false) {
+      const box = document.getElementById('sync-feedback-box');
+      if (!box) return;
+      box.textContent = message;
+      box.className = `p-3 rounded-xl text-xs leading-relaxed ${
+        isError
+          ? 'bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300'
+          : 'bg-sage-50 dark:bg-sage-700/20 border border-sage-200 dark:border-sage-700/50 text-sage-700 dark:text-sage-100'
+      }`;
+      box.classList.remove('hidden');
+    }
+
+    function openSyncModal() {
+      document.getElementById('sync-modal').classList.remove('hidden');
+      document.getElementById('sync-feedback-box').classList.add('hidden');
+      renderSyncModalState();
+    }
+
+    function closeSyncModal() {
+      document.getElementById('sync-modal').classList.add('hidden');
+    }
+
+    function renderSyncModalState() {
+      const isConnected = Boolean(syncConfig.token && syncConfig.gistId);
+      document.getElementById('sync-token-input').value = syncConfig.token || '';
+      document.getElementById('sync-gist-id-input').value = syncConfig.gistId || '';
+      document.getElementById('sync-auto-toggle').checked = syncConfig.autoSync !== false;
+
+      document.getElementById('sync-connected-card').classList.toggle('hidden', !isConnected);
+      document.getElementById('sync-actions-connected').classList.toggle('hidden', !isConnected);
+      document.getElementById('sync-actions-disconnected').classList.toggle('hidden', isConnected);
+
+      if (isConnected) {
+        document.getElementById('sync-username').textContent = syncConfig.username ? `@${syncConfig.username}` : 'Akun GitHub';
+        const avatarEl = document.getElementById('sync-user-avatar');
+        if (syncConfig.avatarUrl) {
+          avatarEl.src = syncConfig.avatarUrl;
+          avatarEl.classList.remove('hidden');
+        } else {
+          avatarEl.classList.add('hidden');
+        }
+        document.getElementById('sync-gist-id-display').textContent = syncConfig.gistId;
+        document.getElementById('sync-gist-link').href = `https://gist.github.com/${syncConfig.gistId}`;
+        document.getElementById('sync-last-time').textContent = syncConfig.lastSyncedAt
+          ? `Terakhir sinkron: ${new Date(syncConfig.lastSyncedAt).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`
+          : 'Terkoneksi';
+      }
+    }
+
+    function toggleTokenVisibility() {
+      const inp = document.getElementById('sync-token-input');
+      const btn = document.getElementById('sync-token-eye');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Sembunyikan';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Lihat';
+      }
+    }
+
+    function toggleAutoSync(checked) {
+      syncConfig.autoSync = checked;
+      saveSyncConfig();
+      showToast(checked ? 'Auto-Sync diaktifkan' : 'Auto-Sync dimatikan', '☁️');
+    }
+
+    function copyGistId() {
+      if (!syncConfig.gistId) return;
+      if (copyTextFallback(syncConfig.gistId)) {
+        showToast('Gist ID berhasil disalin!', '📋');
+      } else {
+        showToast('Gagal menyalin Gist ID.', '⚠️');
+      }
+    }
+
+    function getGitHubHeaders(token) {
+      return {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+    }
+
+    async function connectAndSyncGist() {
+      const token = document.getElementById('sync-token-input').value.trim();
+      const manualGistId = document.getElementById('sync-gist-id-input').value.trim();
+      if (!token) {
+        showSyncFeedback('Masukkan GitHub Personal Access Token terlebih dahulu.', true);
+        return;
+      }
+
+      const btn = document.getElementById('btn-connect-sync');
+      btn.disabled = true;
+      btn.textContent = 'Menghubungkan...';
+      updateSyncStatusUI('syncing');
+
+      try {
+        const userRes = await fetch('https://api.github.com/user', { headers: getGitHubHeaders(token) });
+        if (!userRes.ok) throw new Error('Token GitHub tidak valid atau tidak memiliki izin akses.');
+        const userData = await userRes.json();
+
+        syncConfig.token = token;
+        syncConfig.username = userData.login || '';
+        syncConfig.avatarUrl = userData.avatar_url || '';
+
+        let targetGistId = manualGistId;
+        if (!targetGistId) {
+          const gistsRes = await fetch('https://api.github.com/gists?per_page=100', { headers: getGitHubHeaders(token) });
+          if (!gistsRes.ok) throw new Error('Gagal membaca daftar Gist. Pastikan token memiliki scope "gist".');
+          const gists = await gistsRes.json();
+          const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+          if (found) targetGistId = found.id;
+        }
+
+        if (targetGistId) {
+          syncConfig.gistId = targetGistId;
+          saveSyncConfig();
+          await smartSyncGist(false);
+        } else {
+          const createRes = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: getGitHubHeaders(token),
+            body: JSON.stringify({
+              description: 'Tumbuh App — Database Cloud Sync Pribadi',
+              public: false,
+              files: {
+                [GIST_FILENAME]: { content: JSON.stringify(appState, null, 2) }
+              }
+            })
+          });
+          if (!createRes.ok) throw new Error('Gagal membuat Secret Gist baru. Pastikan scope "gist" aktif.');
+          const created = await createRes.json();
+          syncConfig.gistId = created.id;
+          syncConfig.lastSyncedAt = new Date().toISOString();
+          saveSyncConfig();
+          updateSyncStatusUI('synced');
+          renderSyncModalState();
+          showSyncFeedback('Berhasil! Secret Gist "tumbuh-data.json" dibuat dan data lokalmu telah diunggah.');
+          showToast('Cloud Sync GitHub aktif!', '☁️');
+        }
+      } catch (err) {
+        updateSyncStatusUI('error');
+        showSyncFeedback(err.message || 'Terjadi kesalahan saat menghubungkan ke GitHub.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔗 Hubungkan & Sinkronkan';
+      }
+    }
+
+    async function fetchCloudState() {
+      const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId}`, {
+        headers: getGitHubHeaders(syncConfig.token)
+      });
+      if (!res.ok) throw new Error('Gagal mengambil data dari Gist. Periksa Token atau Gist ID.');
+      const gist = await res.json();
+      const file = gist.files && gist.files[GIST_FILENAME];
+      if (!file) throw new Error(`File ${GIST_FILENAME} tidak ditemukan di dalam Gist.`);
+      if (file.truncated && file.raw_url) {
+        const rawRes = await fetch(file.raw_url);
+        if (!rawRes.ok) throw new Error('Gagal membaca file Gist penuh.');
+        return await rawRes.json();
+      }
+      if (!file.content) throw new Error(`Isi file ${GIST_FILENAME} kosong.`);
+      return JSON.parse(file.content);
+    }
+
+    async function smartSyncGist(silent = false) {
+      if (!syncConfig.token || !syncConfig.gistId) return;
+      updateSyncStatusUI('syncing');
+      try {
+        const cloudData = await fetchCloudState();
+        const cloudTime = new Date(cloudData.lastModified || 0).getTime();
+        const localTime = new Date(appState.lastModified || 0).getTime();
+
+        if (cloudTime > localTime) {
+          isPullingFromCloud = true;
+          appState = Object.assign(getDefaultData(), cloudData);
+          saveState(true);
+          applyTheme();
+          renderAll();
+          isPullingFromCloud = false;
+          syncConfig.lastSyncedAt = new Date().toISOString();
+          saveSyncConfig();
+          updateSyncStatusUI('synced');
+          renderSyncModalState();
+          if (!silent) {
+            showSyncFeedback('Data cloud lebih baru — data lokal berhasil diperbarui dari GitHub Gist.');
+            showToast('Data diperbarui dari Cloud!', '⬇️');
+          }
+        } else {
+          await pushToGist(silent);
+        }
+      } catch (err) {
+        updateSyncStatusUI('error');
+        if (!silent) showSyncFeedback(err.message, true);
+      }
+    }
+
+    async function pullFromGist() {
+      if (!syncConfig.token || !syncConfig.gistId) return;
+      updateSyncStatusUI('syncing');
+      try {
+        const cloudData = await fetchCloudState();
+        isPullingFromCloud = true;
+        appState = Object.assign(getDefaultData(), cloudData);
+        saveState(true);
+        applyTheme();
+        renderAll();
+        isPullingFromCloud = false;
+        syncConfig.lastSyncedAt = new Date().toISOString();
+        saveSyncConfig();
+        updateSyncStatusUI('synced');
+        renderSyncModalState();
+        showSyncFeedback('Data berhasil ditarik dari Cloud (menimpa data lokal).');
+        showToast('Data berhasil ditarik dari Cloud!', '⬇️');
+      } catch (err) {
+        updateSyncStatusUI('error');
+        showSyncFeedback(err.message, true);
+      }
+    }
+
+    async function pushToGist(silent = false) {
+      if (!syncConfig.token || !syncConfig.gistId) return;
+      updateSyncStatusUI('syncing');
+      try {
+        const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId}`, {
+          method: 'PATCH',
+          headers: getGitHubHeaders(syncConfig.token),
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: { content: JSON.stringify(appState, null, 2) }
+            }
+          })
+        });
+        if (!res.ok) throw new Error('Gagal mengirim data ke GitHub Gist.');
+        syncConfig.lastSyncedAt = new Date().toISOString();
+        saveSyncConfig();
+        updateSyncStatusUI('synced');
+        renderSyncModalState();
+        if (!silent) {
+          showSyncFeedback('Data lokal berhasil dikirim & disimpan ke GitHub Gist.');
+          showToast('Tersinkron ke Cloud!', '☁️');
+        }
+      } catch (err) {
+        updateSyncStatusUI('error');
+        if (!silent) showSyncFeedback(err.message, true);
+      }
+    }
+
+    function disconnectGist() {
+      clearTimeout(syncDebounceTimer);
+      syncConfig = { token: '', gistId: '', username: '', avatarUrl: '', autoSync: true, lastSyncedAt: null };
+      saveSyncConfig();
+      updateSyncStatusUI('local');
+      renderSyncModalState();
+      showSyncFeedback('Koneksi GitHub diputus. Data lokalmu tetap aman di browser ini.');
+      showToast('Koneksi Cloud Sync diputus', '🔌');
+    }
+
+    function exportLocalJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tumbuh-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh!', '💾');
+    }
+
+    function importLocalJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.goals) || !Array.isArray(parsed.habits)) {
+            throw new Error('Format file backup tidak valid.');
+          }
+          appState = Object.assign(getDefaultData(), parsed);
+          saveState();
+          applyTheme();
+          renderAll();
+          showSyncFeedback('Data backup JSON berhasil diimpor!');
+          showToast('Backup JSON berhasil dimuat!', '📂');
+        } catch (err) {
+          showSyncFeedback('Gagal mengimpor file: ' + err.message, true);
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // =========================================================================
+    // 9. INISIALISASI APLIKASI
+    // =========================================================================
+    function renderAll() {
+      updateXPUI();
+      renderDashboard();
+      renderGoalsAndHabits();
+      renderLearning();
+      renderJournalAnalytics();
+      renderJournalHistory();
+      generateGeminiPrompt();
+      renderAIOverview();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      renderJournalFormControls();
+      renderAll();
+      switchTab('dashboard');
+
+      if (syncConfig.token && syncConfig.gistId) {
+        updateSyncStatusUI('synced');
+        if (syncConfig.autoSync) {
+          smartSyncGist(true);
+        }
+      } else {
+        updateSyncStatusUI('local');
+      }
+    });
+  </script>
+</body>
+</html>
